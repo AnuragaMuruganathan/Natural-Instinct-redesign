@@ -1,103 +1,144 @@
-import Image from "next/image";
+import PageHero from "@/components/sections/PageHero";
+import Statement from "@/components/sections/Statement";
+import StatsBand from "@/components/sections/StatsBand";
+import RetreatScroller from "@/components/sections/RetreatScroller";
+import SplitFeature from "@/components/sections/SplitFeature";
+import VideoBlock from "@/components/sections/VideoBlock";
+import Testimonials from "@/components/sections/Testimonials";
+import LogoMarquee from "@/components/sections/LogoMarquee";
+import CardGrid from "@/components/sections/CardGrid";
+import CTABand from "@/components/sections/CTABand";
+import { awards } from "@/lib/awards";
+import { site } from "@/lib/site";
+import { featured } from "@/content/testimonials";
+
+const FOUNDED = 2011;
+
+// Re-evaluate daily so the "years" stat stays current.
+export const revalidate = 86400;
 
 export default function Home() {
+  const years = new Date().getFullYear() - FOUNDED;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <PageHero
+        size="full"
+        image="/images/2023/11/Tjumpuan-ridge-Ubud.jpg"
+        title="Come back home to yourself"
+        text="Award-winning fasting & detox retreats for body, mind and spirit — in Bali, Australia and Spain."
+        ctas={[
+          { label: "Explore retreats", href: "/retreats" },
+          { label: "Book now", href: "/bookings" },
+        ]}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <StatsBand
+        stats={[
+          { value: `${years}+`, label: "Years of retreats" },
+          { value: "3", label: "Countries · Bali, Australia, Spain" },
+          { value: "8+", label: "International awards" },
+          { value: "2011", label: "Healing since" },
+        ]}
+      />
+
+      <Statement
+        text="We provide an intimate, nurturing and safe space for our retreats — sharing sustainable knowledge and tools that support your journey back home."
+        cta={{ label: "Our story", href: "/about-us" }}
+      />
+
+      <RetreatScroller
+        title="Retreats & programs"
+        intro="Choose your path — in person on our retreat grounds, or from home."
+        cards={[
+          {
+            title: "Bali Fasting Detox Retreats",
+            meta: "Ubud · Signature",
+            text: "Our award-winning signature retreat. A full body, mind and spirit transformation.",
+            image: "/images/2016/02/Bali-fasting-day-1.jpg",
+            href: "/bali-detox-retreat",
+          },
+          {
+            title: "Australia Fasting Detox Retreats",
+            meta: "Byron Bay",
+            text: "Enchanting accommodation in secluded Byron Bay — a decade of healing on Australian shores.",
+            image: "/images/2012/01/australia-detox-retreat-home-3-web.jpg",
+            href: "/australia-fasting-detox-retreat",
+          },
+          {
+            title: "Spain Fasting Detox Retreats",
+            meta: "Mallorca",
+            text: "Our detox program in a Mediterranean finca among olive groves and sunshine.",
+            image: "/images/2019/04/2-Large-800x450.jpg",
+            href: "/spainretreat",
+          },
+          {
+            title: "Women's Healing Retreats",
+            meta: "Led by Kate Reardon",
+            text: "Become fully resourced from the inside out — living from worth, power, balance and overflow.",
+            image: "/images/2024/03/yoke160316-24.jpg",
+            href: "https://go.naturalinstincthealing.com/womens-healing-retreat",
+          },
+          {
+            title: "Virtual Detox Retreats",
+            meta: "At home",
+            text: "One week for a lifetime of change. Your detox kit delivered, our program guiding you.",
+            image: "/images/2020/04/detox-box.jpeg",
+            href: site.external.virtual,
+          },
+        ]}
+      />
+
+      <SplitFeature
+        image="/images/2020/05/shutterstock_311457725-scaled.jpg"
+        imageAlt="Person meditating with mala beads"
+        title="Lean In — the podcast"
+        text="Join Kate, Pat and guests for discovery, laughter and deep healing. Every episode ends with ‘Your Space’ — a restorative moment of calm."
+        cta={{ label: "Listen now", href: "/lean-in" }}
+        tone="mist"
+      />
+      <SplitFeature
+        image="/images/2013/07/Natural-Instinct-Healing-about.jpg"
+        imageAlt="Guests in a workshop circle at the Bali retreat centre"
+        title="Embodied education & private support"
+        text="Real-time support toward Version 2.0 of yourself — a network of people and resources to lean on, mentally, emotionally and spiritually."
+        cta={{ label: "Online resources", href: "/resources" }}
+        secondary={{ label: "Services", href: "/services" }}
+        reverse
+        tone="earth"
+      />
+
+      <VideoBlock
+        title="Retreat information video"
+        text="A glimpse into our Bali detox, health & wellness retreat centre in Ubud — a unique space for healing and personal growth."
+        poster="/images/2013/12/retreat-1-web.jpg"
+        youtube="KfyFJmEO9lo"
+        tone="paper"
+      />
+
+      <Testimonials
+        items={featured.map((t) => ({ quote: t.quote, name: t.name, meta: t.meta, image: t.image }))}
+      />
+
+      <LogoMarquee title="Awards for our Bali retreat centre" logos={awards} />
+
+      <CardGrid
+        title="Explore our sanctuary"
+        tone="mist"
+        cols={3}
+        aspect="aspect-[4/3]"
+        cards={[
+          { title: "Bali Retreat Centre", text: "Hidden among Ubud's rice paddies.", image: "/images/2013/12/retreat-15-web.jpg", href: "/bali-retreat-centre" },
+          { title: "Room Options", text: "Seven chakra-inspired spaces.", image: "/images/2013/10/Sahasrara-2-web.jpg", href: "/room-options" },
+          { title: "Testimonials", text: "Real stories of transformation.", image: "/images/2016/02/bali-transformation-retreat-2.jpg", href: "/testimonials" },
+        ]}
+      />
+
+      <CTABand
+        image="/images/2012/01/optin-bottom-bg.jpg"
+        title="Free 5 day detox challenge"
+        text="Kick-start your health from home with our free guided challenge."
+        cta={{ label: "Sign up here", href: "/5-day-detox-challenge" }}
+      />
+    </>
   );
 }

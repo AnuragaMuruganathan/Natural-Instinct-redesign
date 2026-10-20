@@ -1,26 +1,209 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Natural Instinct Healing — brand tokens (from the original site) */
+@theme {
+  --color-leaf: #84c446;
+  --color-leaf-deep: #3f6b1a;
+  --color-earth: #332314;
+  --color-earth-soft: #5a4632;
+  --color-sun: #ef8434;
+  --color-mist: #f4f2f3;
+  --color-sand: #ebe6df;
+  --color-paper: #fbfaf8;
+
+  /* Small-label scale: tracked uppercase labels never drop below 13px */
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.35;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+
+  --font-sans: var(--font-brand), "Neuzeit Grotesk", Arial, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-earth);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Tight leading + balance only for display-sized headings */
+  h1,
+  h2,
+  .display,
+  .h-xl,
+  .h-lg {
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  /* Card / FAQ titles wrap naturally with readable leading */
+  h3,
+  h4 {
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-leaf);
+    color: var(--color-earth);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-earth);
+    outline-offset: 3px;
+  }
+  /* White ring on dark surfaces and over photography */
+  .bg-earth :focus-visible,
+  [data-dark] :focus-visible {
+    outline-color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+  /* Tight, consistent section rhythm — no dead space */
+  .section {
+    padding-block: 3.5rem;
+  }
+  /* Last section sits right on the footer — trim its bottom padding */
+  #main > .section:last-child {
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 5rem;
+    }
+    #main > .section:last-child {
+      padding-bottom: 3rem;
+    }
+  }
+  .display {
+    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .h-xl {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+  .h-lg {
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.1;
+  }
+  .h-md {
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.2;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    line-height: 1.55;
+  }
+  .prose-nih p + p {
+    margin-top: 1rem;
+  }
+  .prose-nih h3 {
+    font-size: 1.35rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .prose-nih ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+  .prose-nih li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin: 0.35rem 0;
+  }
+  .prose-nih li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-leaf);
+  }
+  .prose-nih a {
+    color: var(--color-leaf-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Text fields: visible focus even where utilities set outline-none (unlayered, so it wins over utilities) */
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-earth);
+  outline-offset: 2px;
+}
+.bg-earth input:focus-visible,
+.bg-earth textarea:focus-visible,
+.bg-earth select:focus-visible,
+[data-dark] input:focus-visible,
+[data-dark] textarea:focus-visible,
+[data-dark] select:focus-visible {
+  outline-color: #fff;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natural Instinct UI Audit</title>
+<style>
+:root{--earth:#332314;--soft:#5a4632;--leaf:#84c446;--ink:#3f6b1a;--paper:#fbfaf8;--sand:#ebe6df;--mist:#f4f2f3;--line:rgba(51,35,20,.14);--crit:#b42318;--high:#c4520f;--med:#8a6d00;--low:#4b5f73}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--earth);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{background:var(--earth);color:#fff;padding:56px 0 40px}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#cfe8b4}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:.3em 0 .4em;font-weight:500;letter-spacing:-.01em}
+.lede{max-width:62ch;color:rgba(255,255,255,.82);margin:0}
+.meta{margin-top:20px;font-size:.88rem;color:rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.15);margin-top:36px;border-radius:12px;overflow:hidden}
+.stat{background:var(--earth);padding:18px 20px}.stat b{display:block;font-size:2rem;font-weight:500;line-height:1.1}
+.stat span{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.stat.critical b{color:#ff8a7a}.stat.high b{color:#ffb27a}.stat.medium b{color:#f3d36b}.stat.low b{color:#b9cde0}
+main{padding:48px 0 80px}
+h2.sec{font-size:1.6rem;font-weight:500;margin:56px 0 6px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.opt{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:var(--sand);font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:600;background:#f3f8ec}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}.box ul{margin:0;padding-left:1.1em}.box li{margin:.35em 0}
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;color:var(--earth);border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--earth);color:#fff;border-color:var(--earth)}
+.chip:focus-visible{outline:2px solid var(--earth);outline-offset:2px}
+.sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.f{display:grid;grid-template-columns:1fr 280px;gap:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 14px}
+.f h3{margin:.45em 0 .35em;font-size:1.15rem;font-weight:600;line-height:1.3}
+.d{margin:0 0 .7em;color:#3e2f22}.fix{margin:0;padding:10px 14px;background:#f3f8ec;border-left:3px solid var(--ink);border-radius:0 8px 8px 0}
+.fix b{color:var(--ink);margin-right:.4em;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+.file{margin:.7em 0 0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--soft);word-break:break-word}
+code{font:.88em ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--mist);padding:.1em .35em;border-radius:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.sev,.tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;font-weight:600}
+.tag{background:var(--mist);color:var(--soft);font-weight:500}
+.sev.critical{background:#fde8e6;color:var(--crit)}.sev.high{background:#fdeee2;color:var(--high)}.sev.medium{background:#fbf3d4;color:var(--med)}.sev.low{background:#e8eef4;color:var(--low)}
+.ev{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:220px;background:var(--sand)}
+.ev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.ev.m img{object-fit:contain;background:#222}.ev:hover img{transform:scale(1.03)}
+.route{margin-top:28px}.rt{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin:0 0 12px}
+.rt span{font-size:.8rem;background:var(--sand);border-radius:999px;padding:2px 10px;color:var(--soft)}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--soft);font-size:.9rem}
+h2.sec{line-height:1.25}
+@media (max-width:820px){.bar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{white-space:nowrap;flex:none}.sep{flex:none}.f{grid-template-columns:1fr}.ev{height:200px}.opt{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.wrap{padding:0 16px}.f{padding:18px 16px}td,th{padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.ev img{transition:none}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<div class="eyebrow">UI / UX audit · 2026-10-20</div>
+<h1>Natural Instinct Healing site audit</h1>
+<p class="lede">All 33 routes plus the 404 page were captured with agent-browser at 1440px desktop and 390px mobile. Each page was scrolled through to trigger its animations, then checked visually, in the DOM (overflow, image resolution, tap targets, text size) and in the code. Duplicate findings are merged: problems that come from a shared component are listed once, under Site-wide.</p>
+<p class="meta">Next.js 15.5 · Tailwind v4 · 70 full-page screenshots · 77 findings</p>
+<div class="stats"><div class="stat critical"><b>2</b><span>critical</span></div><div class="stat high"><b>14</b><span>high</span></div><div class="stat medium"><b>44</b><span>medium</span></div><div class="stat low"><b>17</b><span>low</span></div></div>
+</div></header>
+
+<main><div class="wrap">
+<h2 class="sec">Deployment size (already fixed)</h2>
+<p class="sub">These changes are already made in the codebase. The originals are backed up outside the project at <code>D:\AAA\natural-instinct-image-originals</code>.</p>
+<div class="opt">
+<table><thead><tr><th>Item</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>public/ folder</td><td class="num">85 MB · 276 files</td><td class="num">22 MB · 229 files</td></tr>
+<tr><td>Unreferenced images removed</td><td class="num">42 files</td><td class="num">−8 MB</td></tr>
+<tr><td>Create-Next-App SVGs removed</td><td class="num">5 files</td><td class="num">0</td></tr>
+<tr><td>JPEG recompress (≤2000px, mozjpeg q80)</td><td class="num">largest 5.7 MB</td><td class="num">largest 0.64 MB</td></tr>
+<tr><td>PNG cut-outs (≤1200px, palette)</td><td class="num">largest 1.9 MB</td><td class="num">largest 0.54 MB</td></tr>
+<tr class="tot"><td>Total upload saved</td><td class="num"></td><td class="num">−63 MB (−74%)</td></tr>
+</tbody></table>
+<div class="box"><ul>
+<li><code>next.config.ts</code>: limited <code>deviceSizes</code>/<code>imageSizes</code>, WebP only and a 31-day <code>minimumCacheTTL</code>, so Vercel generates and stores far fewer optimised variants.</li>
+<li><code>.vercelignore</code>: <code>audit/</code>, <code>scripts/</code>, README and tsbuildinfo are not uploaded.</li>
+<li><code>scripts/optimize-images.mjs</code>: run it again after adding new photos. It also rewrites <code>lib/image-sizes.json</code>.</li>
+<li><code>next build</code> passes. First-load JS is about 200 kB per page, mostly the three animation libraries (see Site-wide).</li>
+</ul></div>
+</div>
+
+<h2 class="sec">Findings</h2>
+<p class="sub">Filter by severity or category. Click a screenshot to open it at full size.</p>
+</div>
+<div class="bar"><div class="wrap" role="toolbar" aria-label="Filter findings">
+<button class="chip" data-f="sev:all" aria-pressed="true">All</button>
+<button class="chip" data-f="sev:critical" aria-pressed="false">critical (2)</button><button class="chip" data-f="sev:high" aria-pressed="false">high (14)</button><button class="chip" data-f="sev:medium" aria-pressed="false">medium (44)</button><button class="chip" data-f="sev:low" aria-pressed="false">low (17)</button>
+<span class="sep"></span>
+<button class="chip" data-f="cat:accessibility" aria-pressed="false">accessibility</button><button class="chip" data-f="cat:alignment" aria-pressed="false">alignment</button><button class="chip" data-f="cat:congestion" aria-pressed="false">congestion</button><button class="chip" data-f="cat:consistency" aria-pressed="false">consistency</button><button class="chip" data-f="cat:imagery" aria-pressed="false">imagery</button><button class="chip" data-f="cat:performance" aria-pressed="false">performance</button><button class="chip" data-f="cat:responsive" aria-pressed="false">responsive</button><button class="chip" data-f="cat:spacing" aria-pressed="false">spacing</button><button class="chip" data-f="cat:typography" aria-pressed="false">typography</button><button class="chip" data-f="cat:ux" aria-pressed="false">ux</button>
+</div></div>
+<div class="wrap">
+<h2 class="sec">Site-wide (shared components)</h2>
+<p class="sub">Fix these first. Each one is a single change that repairs many pages.</p>
+
+    <article class="f" data-sev="critical" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev critical">critical</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Primary green CTA is unreadable (2.1:1 contrast)</h3>
+        <p class="d">The default <code>leaf</code> Button puts white 12.8px uppercase text on #84c446, a contrast of 2.11:1. AA needs 4.5:1, and this fails even the 3:1 large-text rule. It is the main conversion button on every page (Explore retreats, Book now, View room options, Book a consult, contact submit, header Book now). The leaf StatsBand (raw-food, health-accelerator call) and the green 'Reserve your place' tile have the same problem, with white/75 labels at about 1.7:1.</p>
+        <p class="fix"><b>Fix</b> Use <code>bg-leaf text-earth hover:bg-earth hover:text-white</code> (earth on leaf is 7.2:1), or add a <code>--color-leaf-ink:#3f6b1a</code> token (6.3:1 with white) for filled buttons. Switch the leaf StatsBand to <code>tone="earth"</code>.</p>
+        <p class="file">components/ui/Button.tsx:6 · components/sections/StatsBand.tsx:12 · Header.tsx:109,224 · ContactForm.tsx:130</p>
+      </div>
+      <a class="ev " href="evidence/desktop-contact-us-enquiries_health-accelerator-call-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-contact-us-enquiries_health-accelerator-call-00.jpg" alt="Screenshot evidence: Primary green CTA is unreadable (2.1:1 contrast)"></a>
+    </article>
+    <article class="f" data-sev="critical" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev critical">critical</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Booking pages sell dates that have already passed</h3>
+        <p class="d">Today is 20 Oct 2026. /bookings still shows 'Book Bali Jan 2026', the row 'January 3–10, 2026' and 'every 2025 retreat sold out'. /bali-detox-retreat calls Jan 3–10 2026 the 'next retreat' in four places. /australia-fasting-detox-retreat leads with 'Book Oct 2025 retreat' (Oct 28 – Nov 4, 2025), and its CTA points to a live checkout for that past event.</p>
+        <p class="fix"><b>Fix</b> Move every retreat date into one source, <code>content/retreats.ts</code>, as ISO dates. Filter out past rows (<code>dates.filter(d =&gt; new Date(d.end) &gt; new Date())</code>), and fall back to 'New dates coming · Join the waitlist' when none are left. Update the CTA labels to match.</p>
+        <p class="file">app/bookings/page.tsx:23 · app/bali-detox-retreat/page.tsx:28 · app/australia-fasting-detox-retreat/page.tsx:56</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bookings-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bookings-00.jpg" alt="Screenshot evidence: Booking pages sell dates that have already passed"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">desktop</span></div>
+        <h3>Full-bleed hero and CTA photos are upscaled 1.6–2.4×</h3>
+        <p class="d">Most PageHero and CTABand sources are 2013-era 1000×600/667 '*-web.jpg' files. The Parallax wrapper adds <code>scale:1.12</code>, so they render 1613px wide (about 2× upscale, about 4× on retina). The DOM check shows 750–1164px files in 1613px boxes. This is visibly soft on About, Info video, Kate, Bali yoga, Raw food, Retreat centre, Partners, Books, FAQ and 404. The worst cases are the naturopathic hero (a 900×250 strip at 1613×564) and the /nourish video poster (a 240px thumbnail at 811px).</p>
+        <p class="fix"><b>Fix</b> Get 2400px+ originals for every full-bleed slot. Until then, reduce the parallax scale to 1.04, use <code>size="short"</code> heroes with a stronger overlay, and move low-res photos into half-width SplitFeature slots. For /nourish use the YouTube <code>maxresdefault.jpg</code> thumbnail.</p>
+        <p class="file">components/motion/Parallax.tsx:27 · components/sections/PageHero.tsx:30 · content/services.ts:27 · app/nourish/page.tsx:39</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us_information-video-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us_information-video-00.jpg" alt="Screenshot evidence: Full-bleed hero and CTA photos are upscaled 1.6–2.4×"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">mobile</span></div>
+        <h3>Gallery requests images at half the size it shows them</h3>
+        <p class="d">Gallery passes a fixed <code>sizes="25vw"</code>, but on mobile the grid is 2 columns (50vw) and some tiles span the full width. Next.js therefore serves 97px files into 171px tiles and 350px spanning tiles (up to 3.6× upscale). This shows on Bali detox, Retreat centre, Spain and every room page.</p>
+        <p class="fix"><b>Fix</b> Use <code>sizes={wide ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}</code>, where <code>wide</code> covers the first tile and any <code>col-span-2</code> tile.</p>
+        <p class="file">components/sections/Gallery.tsx:60</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-room-options_sahasrara-room-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-room-options_sahasrara-room-01.jpg" alt="Screenshot evidence: Gallery requests images at half the size it shows them"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Green text tokens fail AA on light backgrounds</h3>
+        <p class="d"><code>text-leaf-deep</code> (#5f9a2a) is used for 11–12px eyebrows: press outlets, Lean In episode numbers, booking place labels, 'DAY N' labels, contact labels and step numbers. It measures 3.3:1 on paper, 3.1:1 on mist and 2.75:1 on sand. <code>text-leaf</code> numbers on sand (FeatureGrid) are 1.7:1.</p>
+        <p class="fix"><b>Fix</b> Darken <code>--color-leaf-deep</code> to #3f6b1a (paper 6.05:1, sand 5.08:1). Keep <code>leaf</code> for decoration and dark backgrounds only. Set a 13px minimum for tracked uppercase labels.</p>
+        <p class="file">app/globals.css:6 · components/sections/FeatureGrid.tsx:39</p>
+      </div>
+      <a class="ev " href="evidence/desktop-resources_books-dvds-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-resources_books-dvds-00.jpg" alt="Screenshot evidence: Green text tokens fail AA on light backgrounds"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Card eyebrows and indexes vanish over photos</h3>
+        <p class="d">Overlay cards put 11.2px <code>text-leaf</code> meta ('UBUD · SIGNATURE', 'THE ROYAL ROOM', 'MEMBERSHIP', 'PODCAST') where the gradient is still light. The white/70 '01/02' index sits at the top of the card with no scrim. Several labels are invisible on curtains, foliage and sky. Three-line card titles on /services also rise into the light part of the gradient.</p>
+        <p class="fix"><b>Fix</b> Render the meta as a chip: <code>inline-block rounded-full bg-earth/80 px-2.5 py-1 text-[0.75rem] text-white</code>. Strengthen the overlay to <code>from-earth/95 via-earth/55 to-earth/10</code> and add a top scrim behind the index, or drop the index.</p>
+        <p class="file">components/sections/CardGrid.tsx:61-63 · components/pages/rooms/RoomCards.tsx:32 · components/sections/RetreatScroller.tsx:61</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-room-options-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-room-options-01.jpg" alt="Screenshot evidence: Card eyebrows and indexes vanish over photos"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Keyboard focus is nearly invisible</h3>
+        <p class="d">The global <code>:focus-visible</code> outline is leaf #84c446, which is 2.0:1 on paper (WCAG 1.4.11 needs 3:1) and invisible on leaf buttons. Form inputs use <code>outline-none</code> and rely on a <code>ring-leaf/30</code> (1.24:1).</p>
+        <p class="fix"><b>Fix</b> Use <code>outline:2px solid var(--color-earth); outline-offset:3px</code>, switching to white inside <code>.bg-earth</code> and over image heroes. Give inputs <code>focus:border-earth focus:ring-2 focus:ring-earth/40</code>.</p>
+        <p class="file">app/globals.css:48</p>
+      </div>
+      <a class="ev " href="evidence/desktop-contact-us-enquiries-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-contact-us-enquiries-00.jpg" alt="Screenshot evidence: Keyboard focus is nearly invisible"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">accessibility</span><span class="tag">desktop</span></div>
+        <h3>Mega-menu submenus can't be reached with the keyboard</h3>
+        <p class="d">Each nav button opens its panel on focus, but the panel is rendered after the whole <code>&lt;nav&gt;</code>. Tabbing from 'Retreats' lands on 'About', which swaps the panel, so only the last group's links are reachable. There is no Escape handling.</p>
+        <p class="fix"><b>Fix</b> Render each panel immediately after its trigger button. Open it on click, Enter or ArrowDown (not on focus), and close it on Escape, returning focus to the trigger.</p>
+        <p class="file">components/layout/Header.tsx:88</p>
+      </div>
+      <a class="ev " href="evidence/desktop-blog-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-blog-00.jpg" alt="Screenshot evidence: Mega-menu submenus can't be reached with the keyboard"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Forms that 'send' only open a mailto: link</h3>
+        <p class="d">The contact form validates, sets <code>window.location = mailto:</code> and then shows a success message whether or not a mail app opened. The 5-Day Challenge sign-up and the Health Accelerator 'Book your call' also end in mailto or a generic form. Webmail-only users get nothing, and no enquiry is recorded.</p>
+        <p class="fix"><b>Fix</b> POST to a Route Handler or server action (Resend, Formspree) and show real success and error states. Embed the scheduler for calls (Calendly is already used on /resources).</p>
+        <p class="file">components/pages/contact/ContactForm.tsx:66 · app/5-day-detox-challenge/page.tsx:15 · app/contact-us-enquiries/health-accelerator-call/page.tsx:66</p>
+      </div>
+      <a class="ev " href="evidence/desktop-contact-us-enquiries-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-contact-us-enquiries-00.jpg" alt="Screenshot evidence: Forms that 'send' only open a mailto: link"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">accessibility</span><span class="tag">mobile</span></div>
+        <h3>Mobile menu is not a real modal</h3>
+        <p class="d">The full-screen menu has no <code>role="dialog"</code>/<code>aria-modal</code>, no focus move or trap, and no Escape. Page content behind it stays tabbable. Setting <code>overflow:hidden</code> doesn't stop Lenis, so the page underneath still scrolls on wheel and trackpad.</p>
+        <p class="fix"><b>Fix</b> Add dialog semantics, focus the first link, trap Tab, close on Escape, and set <code>inert</code> on main and the footer. Call <code>lenis.stop()</code>/<code>start()</code> while the menu is open.</p>
+        <p class="file">components/layout/Header.tsx:171</p>
+      </div>
+      
+    </article>
+    <article class="f" data-sev="medium" data-cat="typography">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">typography</span><span class="tag">desktop + mobile</span></div>
+        <h3>Statement paragraph starts at 18% opacity and is unreadable</h3>
+        <p class="d">The scroll-scrubbed Statement starts every word at <code>opacity:0.18</code>, about 1.3:1 on paper. It only finishes when the block is 45% up the viewport, so on arrival it reads as faint grey. On mobile it often never fully resolves. It appears on Home, About, Retreat centre, Room options, Retreats, Spain and Resources.</p>
+        <p class="fix"><b>Fix</b> Start at <code>0.4</code> or higher and finish earlier (<code>start:"top 95%", end:"center 60%"</code>), or animate colour from <code>earth/40</code> to <code>earth</code>.</p>
+        <p class="file">components/sections/Statement.tsx:28-33</p>
+      </div>
+      <a class="ev " href="evidence/desktop-home-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-home-00.jpg" alt="Screenshot evidence: Statement paragraph starts at 18% opacity and is unreadable"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">alignment</span><span class="tag">desktop</span></div>
+        <h3>SplitFeature text sits about 20px off the page grid</h3>
+        <p class="d">The SplitFeature text column uses its own <code>lg:px-20</code>, so headings and copy start about 80px from the viewport edge. Every other section aligns to container-x at about 100px, which leaves a visible jog between stacked sections.</p>
+        <p class="fix"><b>Fix</b> Pad the outer side to the container line: <code>lg:pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]</code>, mirrored when reversed.</p>
+        <p class="file">components/sections/SplitFeature.tsx:57</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-detox-retreat-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-detox-retreat-01.jpg" alt="Screenshot evidence: SplitFeature text sits about 20px off the page grid"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">alignment</span><span class="tag">desktop</span></div>
+        <h3>Long bullets crammed into a ragged two-column grid</h3>
+        <p class="d">SplitFeature always uses <code>sm:grid-cols-2</code> for bullets. Long bullets wrap to three lines in about 190px columns next to one-liners, leaving holes and orphaned last items (Retreat centre Location, Room options, Total Transformation 'What's included').</p>
+        <p class="fix"><b>Fix</b> Use two columns only when every bullet is short (<code>bullets.every(b =&gt; b.length &lt; 28)</code>). Otherwise use a single column with <code>gap-y-3</code>, or InclusionList.</p>
+        <p class="file">components/sections/SplitFeature.tsx:180</p>
+      </div>
+      <a class="ev " href="evidence/desktop-total-transformation-health-retreat-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-total-transformation-health-retreat-01.jpg" alt="Screenshot evidence: Long bullets crammed into a ragged two-column grid"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="responsive">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">responsive</span><span class="tag">mobile</span></div>
+        <h3>Stats bands leave an orphan cell on odd counts</h3>
+        <p class="d">StatsBand is always <code>grid-cols-2</code> on mobile. With three stats, the third sits alone with an empty half and no divider (Total Transformation, Health Accelerator call). On desktop, two-stat bands stretch to 50% blocks that are mostly empty (Raw food, Superfood). Raw-food prices also have no currency.</p>
+        <p class="fix"><b>Fix</b> For three items use <code>grid-cols-3</code> with smaller values, or <code>col-span-2</code> on the last odd item. Put two-item bands in a <code>max-w-3xl</code>, and prefix prices with AU$/US$.</p>
+        <p class="file">components/sections/StatsBand.tsx:16</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-total-transformation-health-retreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-total-transformation-health-retreat-00.jpg" alt="Screenshot evidence: Stats bands leave an orphan cell on odd counts"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Testimonial carousel blanks and jumps in height</h3>
+        <p class="d"><code>AnimatePresence mode="wait"</code> unmounts the old quote before mounting the next one, with no reserved height. Every 7 seconds the block goes empty (captured blank on Yoga and Transformation mobile) and the page below shifts. On mobile the arrows come before the quote. On /testimonials the 'LIVES TRANSFORMED' heading collides with the quote column.</p>
+        <p class="fix"><b>Fix</b> Stack the quotes in one grid cell (<code>[&amp;&gt;*]:col-start-1 [&amp;&gt;*]:row-start-1</code>) and cross-fade opacity. Add <code>max-md:order-last</code> to the controls. Let the heading wrap (<code>md:col-span-5</code>/<code>7</code>).</p>
+        <p class="file">components/sections/Testimonials.tsx:42-71</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bali-yoga-retreat-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bali-yoga-retreat-01.jpg" alt="Screenshot evidence: Testimonial carousel blanks and jumps in height"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>No type scale: 22 one-off font sizes</h3>
+        <p class="d">There are 22 distinct arbitrary sizes (<code>text-[0.7rem]</code> … <code>[1.4rem]</code>) alongside .h-xl/.h-lg/.h-md. Eyebrows range from 11.2px to 12.8px and card titles from 1.1rem to 1.5rem, depending on the page.</p>
+        <p class="fix"><b>Fix</b> Define <code>--text-eyebrow</code>, <code>--text-sm</code>, <code>--text-card</code> etc. in <code>@theme</code> and replace the arbitrary values.</p>
+        <p class="file">app/globals.css:4</p>
+      </div>
+      <a class="ev " href="evidence/desktop-resources-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-resources-01.jpg" alt="Screenshot evidence: No type scale: 22 one-off font sizes"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="typography">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">typography</span><span class="tag">desktop + mobile</span></div>
+        <h3>Global balance and 1.08 leading cramp FAQ and card titles</h3>
+        <p class="d"><code>line-height:1.08; text-wrap:balance</code> applies to every h1–h4. FAQ questions and post titles break early ('Can I stay extra / nights before or after?') with lines jammed together.</p>
+        <p class="fix"><b>Fix</b> Limit tight leading and balance to .display/.h-xl/.h-lg. Give h3/h4 <code>line-height:1.3; text-wrap:pretty</code>.</p>
+        <p class="file">app/globals.css:32</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-faq-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-faq-00.jpg" alt="Screenshot evidence: Global balance and 1.08 leading cramp FAQ and card titles"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="responsive">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">responsive</span><span class="tag">mobile</span></div>
+        <h3>Footer: 15px tap targets and about 900px of mobile scroll</h3>
+        <p class="d">Footer links are 15px tall with about 6px between them. On mobile the three link columns stack into one 16-link list. The footer email links to /contact-us-enquiries instead of mailto.</p>
+        <p class="fix"><b>Fix</b> Use <code>inline-flex min-h-11 items-center</code> on links, <code>grid-cols-2</code> on mobile, and <code>&lt;a href="mailto:…"&gt;</code> for the email.</p>
+        <p class="file">components/layout/Footer.tsx:9,36,58</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-blog-06.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-blog-06.jpg" alt="Screenshot evidence: Footer: 15px tap targets and about 900px of mobile scroll"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>The same handful of photos is reused everywhere</h3>
+        <p class="d">Bali-fasting-day-11 (guests waving at a table) appears 5 times across Home, About, Testimonials, Kate and Info video. Bali-fasting-day-4 (a yoga class) appears 5 times, including as the Superfood Cleanse hero. Several pages repeat an image within the same page: the Yoga hero and first section, the Retreat centre hero and gallery, the room hero and gallery, the Info video hero and poster.</p>
+        <p class="fix"><b>Fix</b> Give each slot its own image and filter page heroes out of galleries (<code>gallery.filter(s =&gt; s !== hero)</code>). Keep a simple image-usage map in content/ so reuse is a deliberate choice.</p>
+        <p class="file">content/retreats.ts · app/about-us/page.tsx:112 · app/room-options/[slug]/page.tsx:61</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-yoga-retreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-yoga-retreat-00.jpg" alt="Screenshot evidence: The same handful of photos is reused everywhere"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Graphics with baked-in text are cropped under overlay text</h3>
+        <p class="d">The Lean In banner (logo baked into the JPG) is cover-cropped to 'EAN IN'. The 'Virtual Detox Retreats / 4:44' Facebook cover sits under card titles and clashes with them. Both appear on Home, Retreats, Resources, 5-Day challenge and Lean In.</p>
+        <p class="fix"><b>Fix</b> Use text-free photos for overlay cards and set the titles in HTML. If a branded graphic must stay, use <code>object-contain</code> on a matching background.</p>
+        <p class="file">app/page.tsx:84-92 · app/retreats/page.tsx:47 · app/resources/page.tsx:42</p>
+      </div>
+      <a class="ev " href="evidence/desktop-5-day-detox-challenge-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-5-day-detox-challenge-01.jpg" alt="Screenshot evidence: Graphics with baked-in text are cropped under overlay text"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">congestion</span><span class="tag">mobile</span></div>
+        <h3>Mobile pages are very long stacks of full-width cards</h3>
+        <p class="d">Testimonials is about 14,000px (40+ cards), Bali detox about 14,000px, Spain about 13,400px, Blog about 12,500px and About about 11,400px (six 350px team squares). Room options and Resources stack 7–8 tall 4:5 cards each. Nothing is summarised, paginated or put in a carousel.</p>
+        <p class="fix"><b>Fix</b> Use two-column cards (<code>grid-cols-2 aspect-[3/4]</code>) or horizontal snap rows on mobile. Add 'Show more' after 8–12 items and collapse long lists. Consider a sticky mobile booking bar on retreat pages.</p>
+        <p class="file">components/sections/CardGrid.tsx:51 · components/pages/rooms/RoomCards.tsx:21 · components/pages/testimonials/TestimonialWall.tsx</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-testimonials-04.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-testimonials-04.jpg" alt="Screenshot evidence: Mobile pages are very long stacks of full-width cards"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Award logo strip is inconsistent and almost empty on mobile</h3>
+        <p class="d">The strip mixes transparent PNGs, a white-boxed JPEG, a pale-blue GHP box and faded grey marks. The Indonesia shield is 88–128px stretched to 176px. On mobile one or two tiny logos sit in a 140px band with only an sr-only title. /press shows the same awards twice in a row.</p>
+        <p class="fix"><b>Fix</b> Normalise the logos (2× transparent PNG/SVG at one visual height, <code>h-12 w-auto</code>), drop <code>opacity-80 grayscale</code>, use a static 3-column grid on mobile with a visible label, and remove the marquee from /press.</p>
+        <p class="file">components/sections/LogoMarquee.tsx:20,100 · lib/awards.ts</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-home-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-home-02.jpg" alt="Screenshot evidence: Award logo strip is inconsistent and almost empty on mobile"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="performance">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">performance</span><span class="tag">desktop + mobile</span></div>
+        <h3>Three animation libraries for simple effects</h3>
+        <p class="d">The site ships framer-motion, GSAP + ScrollTrigger + @gsap/react, and Lenis. GSAP only drives a parallax translate, an opacity scrub and one pinned strip, all of which framer-motion's <code>useScroll</code>/<code>useTransform</code> or CSS sticky can handle. Lenis also hijacks scrolling.</p>
+        <p class="fix"><b>Fix</b> Standardise on framer-motion and remove <code>gsap</code>, <code>@gsap/react</code> and (unless smooth scrolling is a deliberate brand choice) <code>lenis</code>. That is roughly 70–90 KB less JS.</p>
+        <p class="file">package.json:12</p>
+      </div>
+      
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Blog, store and images depend on the domain this site will replace</h3>
+        <p class="d">The blog fetches <code>naturalinstincthealing.com/wp-json</code>, card images hotlink <code>/wp-content/uploads</code>, and /store and /shop redirect to <code>naturalinstincthealing.com/shop/</code>. Once this app is live on that domain, the blog will be empty and /shop will redirect to itself in a loop.</p>
+        <p class="fix"><b>Fix</b> Move WordPress to a subdomain (for example cms.naturalinstincthealing.com) and update <code>lib/wp.ts</code>, <code>remotePatterns</code> and <code>redirects()</code>.</p>
+        <p class="file">next.config.ts · lib/wp.ts</p>
+      </div>
+      <a class="ev " href="evidence/desktop-blog-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-blog-01.jpg" alt="Screenshot evidence: Blog, store and images depend on the domain this site will replace"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Outdated copy: Skype, dead podcast platforms, old blog dates</h3>
+        <p class="d">Services still offers 'Skype consults' (Skype closed in May 2025) in nine entries. Lean In links to Google Podcasts (closed 2024) and Stitcher (closed 2023) and uses an 'iTunes' badge. The newest blog post is from December 2021.</p>
+        <p class="fix"><b>Fix</b> Replace Skype with 'Zoom / video call', remove the dead badges and use the current Apple Podcasts badge, and lead the blog with a curated 'Start here' row instead of visible 2020–21 dates.</p>
+        <p class="file">content/services.ts · app/lean-in/page.tsx:19-24 · components/pages/blog/PostGrid.tsx:43</p>
+      </div>
+      <a class="ev " href="evidence/desktop-lean-in-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-lean-in-00.jpg" alt="Screenshot evidence: Outdated copy: Skype, dead podcast platforms, old blog dates"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">alignment</span><span class="tag">desktop + mobile</span></div>
+        <h3>Hero CTAs are detached from their copy; stacked buttons have uneven widths</h3>
+        <p class="d">PageHero and CTABand use <code>md:justify-between</code>, so the buttons float about 300px right of the lede they belong to. On mobile, stacked buttons keep their natural widths (166px vs 232px) and leave a ragged edge.</p>
+        <p class="fix"><b>Fix</b> Put the buttons under the lede (<code>md:flex-col md:items-start mt-8</code>). On mobile use <code>max-sm:w-full max-sm:justify-center</code>.</p>
+        <p class="file">components/sections/PageHero.tsx:42-47</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-detox-retreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-detox-retreat-00.jpg" alt="Screenshot evidence: Hero CTAs are detached from their copy; stacked buttons have uneven widths"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Some animations ignore reduced-motion</h3>
+        <p class="d"><code>MotionConfig reducedMotion="user"</code> only suppresses transforms. MaskReveal's 1.2s clip-path wipe and the opacity fades still run for users who asked for reduced motion.</p>
+        <p class="fix"><b>Fix</b> In MaskReveal, use <code>useReducedMotion()</code> and render with <code>initial={false}</code> when it returns true.</p>
+        <p class="file">components/motion/MaskReveal.tsx:20</p>
+      </div>
+      
+    </article>
+    <article class="f" data-sev="low" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>/teachers and /programs are temporary-redirect duplicates</h3>
+        <p class="d">Both pages call <code>redirect()</code> (a temporary 307) from a server component, which is why their screenshots match /about-us and /retreats exactly. /programs is still listed in the sitemap.</p>
+        <p class="fix"><b>Fix</b> Delete both pages, add permanent redirects in <code>next.config.ts</code>, and remove '/programs' from <code>app/sitemap.ts</code>.</p>
+        <p class="file">app/teachers/page.tsx:5 · app/programs/page.tsx · app/sitemap.ts:17</p>
+      </div>
+      <a class="ev " href="evidence/desktop-programs-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-programs-00.jpg" alt="Screenshot evidence: /teachers and /programs are temporary-redirect duplicates"></a>
+    </article>
+<h2 class="sec">Page by page</h2>
+
+    <section class="route"><h2 class="rt"><code>/</code><span>3</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Stats contradict each other</h3>
+        <p class="d">'13+ years of Bali retreats' sits next to 'Healing since 2011', which is 15 years in 2026.</p>
+        <p class="fix"><b>Fix</b> Derive both from one constant: <code>new Date().getFullYear() - 2011</code>.</p>
+        <p class="file">app/page.tsx:30-33</p>
+      </div>
+      <a class="ev " href="evidence/desktop-home-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-home-00.jpg" alt="Screenshot evidence: Stats contradict each other"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Embodied Education uses low-res office stock</h3>
+        <p class="d">Hub-image.jpg (454×314) is stretched to 720px. It is generic stock (hands, laptops, fingerprint graphic) and clashes with the warm Bali photography.</p>
+        <p class="fix"><b>Fix</b> Use a 1600px+ photo of a real session or workshop.</p>
+        <p class="file">app/page.tsx:93-101</p>
+      </div>
+      <a class="ev " href="evidence/desktop-home-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-home-02.jpg" alt="Screenshot evidence: Embodied Education uses low-res office stock"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Homepage testimonials are anonymous</h3>
+        <p class="d">There are only two quotes, both credited to 'Retreat guest', while /testimonials has 40+ named guests with photos.</p>
+        <p class="fix"><b>Fix</b> Show 4–6 featured named testimonials with a photo and retreat.</p>
+        <p class="file">app/page.tsx:111-126</p>
+      </div>
+      <a class="ev " href="evidence/desktop-home-03.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-home-03.jpg" alt="Screenshot evidence: Homepage testimonials are anonymous"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/about-us</code><span>5</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">accessibility</span><span class="tag">desktop</span></div>
+        <h3>White header nav over bright hero areas</h3>
+        <p class="d">On About and Kate, the white logo and nav sit over a light roof and sky, and the hero overlay is only <code>to-earth/30</code> at the top.</p>
+        <p class="fix"><b>Fix</b> Add a top scrim: <code>absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-earth/70 to-transparent</code>.</p>
+        <p class="file">components/sections/PageHero.tsx:32</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us_kate-reardon-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us_kate-reardon-00.jpg" alt="Screenshot evidence: White header nav over bright hero areas"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Team portraits use mismatched styles</h3>
+        <p class="d">There are white-studio headshots, jungle shots, and a pre-cut circle PNG (Lola) cover-cropped into a square, which cuts her forehead. Pat's crop cuts the top of his head.</p>
+        <p class="fix"><b>Fix</b> Use one treatment for everyone, for example a circle on <code>bg-sand</code> with <code>object-contain p-6</code>, and add <code>object-top</code>.</p>
+        <p class="file">app/about-us/page.tsx:79-84</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us-02.jpg" alt="Screenshot evidence: Team portraits use mismatched styles"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="responsive">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">responsive</span><span class="tag">mobile</span></div>
+        <h3>Team grid is one tall column with blurry photos on mobile</h3>
+        <p class="d">Six full-width 350px squares make about 3,200px of scrolling. <code>sizes</code> says 50vw while the layout is 100vw, so 195px files are stretched to 350px.</p>
+        <p class="fix"><b>Fix</b> Use <code>grid-cols-2 gap-3</code> on mobile, or fix <code>sizes</code> to <code>(min-width:640px) 50vw, 100vw</code>.</p>
+        <p class="file">components/sections/PeopleGrid.tsx:22-27</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-about-us-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-about-us-02.jpg" alt="Screenshot evidence: Team grid is one tall column with blurry photos on mobile"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Only some team cards are clickable, with no cue</h3>
+        <p class="d">Kate, Pat and Lola link to profiles while Alice, Alex and Clare don't, and the cards look identical.</p>
+        <p class="fix"><b>Fix</b> Add a visible 'Read bio →' on linked cards, or give everyone a profile.</p>
+        <p class="file">components/sections/PeopleGrid.tsx:36-44</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us-01.jpg" alt="Screenshot evidence: Only some team cards are clickable, with no cue"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">alignment</span><span class="tag">desktop</span></div>
+        <h3>'Get to know us' card titles sit at different heights</h3>
+        <p class="d">The text is bottom-anchored and the descriptions differ in length, so the titles are about 20px out of line.</p>
+        <p class="fix"><b>Fix</b> Use <code>lg:line-clamp-1</code> on descriptions, or a fixed <code>min-h</code> for the text block.</p>
+        <p class="file">components/sections/CardGrid.tsx:62-65</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us-03.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us-03.jpg" alt="Screenshot evidence: 'Get to know us' card titles sit at different heights"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/about-us/kate-reardon</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">congestion</span><span class="tag">desktop + mobile</span></div>
+        <h3>Credentials repeated three times</h3>
+        <p class="d">The credentials appear as a three-line hero subtitle, then as five chips, then again in the intro.</p>
+        <p class="fix"><b>Fix</b> Shorten the hero line to 'Co-founder · Naturopath' and keep the chips as the single list.</p>
+        <p class="file">app/about-us/[member]/page.tsx:36</p>
+      </div>
+      <a class="ev " href="evidence/desktop-about-us_kate-reardon-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-about-us_kate-reardon-00.jpg" alt="Screenshot evidence: Credentials repeated three times"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/testimonials</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="accessibility">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">accessibility</span><span class="tag">desktop + mobile</span></div>
+        <h3>Guest meta text is low contrast</h3>
+        <p class="d">13px <code>text-earth/55</code> on paper is about 3.7:1.</p>
+        <p class="fix"><b>Fix</b> Use <code>text-earth/70</code>.</p>
+        <p class="file">components/pages/testimonials/TestimonialWall.tsx:37</p>
+      </div>
+      <a class="ev " href="evidence/desktop-testimonials-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-testimonials-01.jpg" alt="Screenshot evidence: Guest meta text is low contrast"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/press</code><span>2</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Press thumbnails are a low-res mix of styles</h3>
+        <p class="d">Flat brand tiles, magazine covers cropped through the masthead ('VELLSPRIN'), unrelated stock (blue eggs, a smoothie) and a 127px stamp stretched to 235px. Every thumbnail is upscaled.</p>
+        <p class="fix"><b>Fix</b> Use one treatment: outlet logos centred on <code>bg-sand object-contain p-8</code>, or 600px+ article screenshots.</p>
+        <p class="file">components/pages/about/PressGrid.tsx:16-23</p>
+      </div>
+      <a class="ev " href="evidence/desktop-press-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-press-01.jpg" alt="Screenshot evidence: Press thumbnails are a low-res mix of styles"></a>
+    </article>
+    <article class="f" data-sev="high" data-cat="responsive">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">responsive</span><span class="tag">mobile</span></div>
+        <h3>'As seen in' logos are unreadable on mobile</h3>
+        <p class="d">All 12 logos are one 2000×216 PNG. At 390px each logo is about 30px wide, and gold or grey logos on dark brown are faint even on desktop.</p>
+        <p class="fix"><b>Fix</b> Split them into individual logos in <code>grid grid-cols-3 md:grid-cols-6</code> at <code>h-8 md:h-10</code>, rendered white.</p>
+        <p class="file">app/press/page.tsx:45-52</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-press-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-press-00.jpg" alt="Screenshot evidence: 'As seen in' logos are unreadable on mobile"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/lean-in</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">congestion</span><span class="tag">desktop + mobile</span></div>
+        <h3>Apple and Spotify CTAs appear three times</h3>
+        <p class="d">They appear as hero buttons, then badges directly below, then in the closing band. 'All articles' stretches full width on mobile and is the wrong label for a podcast.</p>
+        <p class="fix"><b>Fix</b> Keep the badge band only. Use <code>self-start</code> and the label 'All episodes'.</p>
+        <p class="file">app/lean-in/page.tsx:53-56,101-103</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-lean-in-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-lean-in-01.jpg" alt="Screenshot evidence: Apple and Spotify CTAs appear three times"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/404</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">imagery</span><span class="tag">desktop</span></div>
+        <h3>404 background is soft and a link is duplicated</h3>
+        <p class="d">A 1000px photo is stretched to 1440px, and 'Explore retreats' and 'Retreats' point to the same URL.</p>
+        <p class="fix"><b>Fix</b> Use a 2000px image and replace the duplicate with 'Bookings' or 'FAQ'.</p>
+        <p class="file">app/not-found.tsx:18,25</p>
+      </div>
+      <a class="ev " href="evidence/desktop-this-page-does-not-exist-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-this-page-does-not-exist-00.jpg" alt="Screenshot evidence: 404 background is soft and a link is duplicated"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/bali-detox-retreat</code><span>3</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">congestion</span><span class="tag">mobile</span></div>
+        <h3>11 day cards, 17 inclusions and 26 bullets stacked on mobile</h3>
+        <p class="d">The schedule alone is almost 3 screens on mobile, before testimonials or price.</p>
+        <p class="fix"><b>Fix</b> Collapse inclusions after 6 items ('Show all 17') and make the DaySchedule a horizontal snap carousel on mobile.</p>
+        <p class="file">components/pages/retreats/DaySchedule.tsx:34</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bali-detox-retreat-04.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bali-detox-retreat-04.jpg" alt="Screenshot evidence: 11 day cards, 17 inclusions and 26 bullets stacked on mobile"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="spacing">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">spacing</span><span class="tag">desktop + mobile</span></div>
+        <h3>Green CTA tile is mostly empty</h3>
+        <p class="d"><code>min-h-[220px] justify-between</code> leaves about 150px of flat green between a two-line label and a date.</p>
+        <p class="fix"><b>Fix</b> Use <code>md:min-h-[220px]</code> only, and add a price/length sub-line and a real Button.</p>
+        <p class="file">components/pages/retreats/DaySchedule.tsx:58</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bali-detox-retreat-05.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bali-detox-retreat-05.jpg" alt="Screenshot evidence: Green CTA tile is mostly empty"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Day photos don't match the days</h3>
+        <p class="d">Day 4 'Nutrition' shows yoga, Day 5 'Sunrise bike tour' shows a temple pavilion, Day 1 repeats the hero, and the benefits image is a blurred shoulder close-up.</p>
+        <p class="fix"><b>Fix</b> Reorder or replace the images in <code>baliDays</code>.</p>
+        <p class="file">content/retreats.ts:51-61</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-detox-retreat-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-detox-retreat-02.jpg" alt="Screenshot evidence: Day photos don't match the days"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/australia-fasting-detox-retreat</code><span>2</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Australia page uses Bali photos</h3>
+        <p class="d">'Health benefits' shows a Balinese therapist and 'Who is it for' shows the Bali yoga shot. Only two real Gymea photos are used, and both repeat.</p>
+        <p class="fix"><b>Fix</b> Source Gymea-specific photos (rainforest deck, spa, rooms), and use a real still from the video as its poster.</p>
+        <p class="file">app/australia-fasting-detox-retreat/page.tsx:97</p>
+      </div>
+      <a class="ev " href="evidence/desktop-australia-fasting-detox-retreat-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-australia-fasting-detox-retreat-01.jpg" alt="Screenshot evidence: Australia page uses Bali photos"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>Two testimonial blocks back to back; anonymous quotes</h3>
+        <p class="d">'Hear from our guests' (video) is followed immediately by 'In their words', and two quotes are credited to 'Retreat guest'. The heading 'YOUR 7- / NIGHT PROGRAM' breaks at the hyphen on mobile.</p>
+        <p class="fix"><b>Fix</b> Merge the two blocks, use named quotes, and write the heading as <code>7&amp;#8209;night</code> (non-breaking hyphen).</p>
+        <p class="file">app/australia-fasting-detox-retreat/page.tsx:114-116</p>
+      </div>
+      <a class="ev " href="evidence/desktop-australia-fasting-detox-retreat-03.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-australia-fasting-detox-retreat-03.jpg" alt="Screenshot evidence: Two testimonial blocks back to back; anonymous quotes"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/bali-yoga-retreat</code><span>2</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Hero and first section show the same yoga photo</h3>
+        <p class="d">The top 800px is the same woman in the same pose twice, and the hero is a 1000px source stretched to 1613px.</p>
+        <p class="fix"><b>Fix</b> Use a different yoga or sala photo in the SplitFeature, and a 2000px+ hero.</p>
+        <p class="file">app/bali-yoga-retreat/page.tsx:26</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-yoga-retreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-yoga-retreat-00.jpg" alt="Screenshot evidence: Hero and first section show the same yoga photo"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Thin page that contradicts its own title</h3>
+        <p class="d">The page is titled 'Bali Yoga Retreat' but the subtitle says 'Bali, Australia and Thailand'. There is no price, group size, itinerary or venue gallery, unlike the other retreat pages.</p>
+        <p class="fix"><b>Fix</b> Scope the copy to Bali or rename the page, and add a FactList and Gallery.</p>
+        <p class="file">app/bali-yoga-retreat/page.tsx:21</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-yoga-retreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-yoga-retreat-00.jpg" alt="Screenshot evidence: Thin page that contradicts its own title"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/superfood-cleanse</code><span>3</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Superfood hero is a yoga class with no food</h3>
+        <p class="d">Bali-fasting-day-4 is reused for the fifth time. The mobile crop leaves only blurred faces.</p>
+        <p class="fix"><b>Fix</b> Use a 2000px+ food, juice or smoothie hero.</p>
+        <p class="file">app/superfood-cleanse/page.tsx:36</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-superfood-cleanse-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-superfood-cleanse-00.jpg" alt="Screenshot evidence: Superfood hero is a yoga class with no food"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Schedule contradicts the program</h3>
+        <p class="d">It is pitched as a 7–10 night gentler cleanse but shows the 11-day fasting schedule (liver flush, breaking the fast). It references a '14 Day' Transformation, while that page says 12 nights.</p>
+        <p class="fix"><b>Fix</b> Write a superfood-specific schedule and align the Transformation length across pages.</p>
+        <p class="file">app/superfood-cleanse/page.tsx:17</p>
+      </div>
+      <a class="ev " href="evidence/desktop-superfood-cleanse-03.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-superfood-cleanse-03.jpg" alt="Screenshot evidence: Schedule contradicts the program"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>Uses a different schedule and inclusion component from every other retreat</h3>
+        <p class="d">It imports <code>rooms/DaySchedule</code> (no day titles) and a 4-tile FeatureGrid, where siblings use <code>retreats/DaySchedule</code> and InclusionList. The 'Results' grid has 7 of 8 tiles with only a title.</p>
+        <p class="fix"><b>Fix</b> Standardise on retreats/DaySchedule and InclusionList, and render the results as a compact bullet list.</p>
+        <p class="file">app/superfood-cleanse/page.tsx:7,61</p>
+      </div>
+      <a class="ev " href="evidence/desktop-superfood-cleanse-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-superfood-cleanse-02.jpg" alt="Screenshot evidence: Uses a different schedule and inclusion component from every other retreat"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/bali-raw-live-food-health-retreat</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>'Request a brochure' goes to the generic contact page</h3>
+        <p class="d">The same promise on Superfood opens an inline BrochureForm. Raw food and Transformation also have no dates and no Book CTA.</p>
+        <p class="fix"><b>Fix</b> Reuse <code>&lt;BrochureForm id="book-now"&gt;</code> and add a 'Book now → /bookings' secondary CTA.</p>
+        <p class="file">app/bali-raw-live-food-health-retreat/page.tsx:121</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-raw-live-food-health-retreat-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-raw-live-food-health-retreat-02.jpg" alt="Screenshot evidence: 'Request a brochure' goes to the generic contact page"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/5-day-detox-challenge</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">imagery</span><span class="tag">mobile</span></div>
+        <h3>Mobile hero crop is almost black</h3>
+        <p class="d">A dark wide shot whose subject is on the far right. The mobile crop keeps the dark centre.</p>
+        <p class="fix"><b>Fix</b> Set <code>position="75% center"</code> or use a brighter image.</p>
+        <p class="file">app/5-day-detox-challenge/page.tsx:24</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-5-day-detox-challenge-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-5-day-detox-challenge-00.jpg" alt="Screenshot evidence: Mobile hero crop is almost black"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/spainretreat</code><span>3</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>No dates or price on a 9,200px page</h3>
+        <p class="d">The only pricing cue is '15% twin share discount' on an unstated price, and every CTA is 'Register interest'.</p>
+        <p class="fix"><b>Fix</b> Add 'Next dates' and 'From €X' to the FactList, or say 'Dates for 2027 TBC'.</p>
+        <p class="file">app/spainretreat/page.tsx:62</p>
+      </div>
+      <a class="ev " href="evidence/desktop-spainretreat-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-spainretreat-01.jpg" alt="Screenshot evidence: No dates or price on a 9,200px page"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>Spain page leads with Bali stats, awards and photos</h3>
+        <p class="d">The page shows '150+ retreats held in Bali', Indonesia/Bali awards, and a dim Bali ceremony photo for 'Team of experts' with no faces.</p>
+        <p class="fix"><b>Fix</b> Use Spain-relevant stats, caption the awards 'for our Bali centre', and use a team photo or headshots.</p>
+        <p class="file">app/spainretreat/page.tsx:47,109</p>
+      </div>
+      <a class="ev " href="evidence/desktop-spainretreat-03.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-spainretreat-03.jpg" alt="Screenshot evidence: Spain page leads with Bali stats, awards and photos"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>React key warning in the dev overlay</h3>
+        <p class="d">The console logs 'Each child in a list should have a unique "key" prop… Check the render method of FAQ, passed a child from SpainRetreat'. Next shows it as '1 Issue' in dev.</p>
+        <p class="fix"><b>Fix</b> Check the FAQ <code>aside</code> and items for keys, and make sure the server build shows no warnings.</p>
+        <p class="file">components/sections/FAQ.tsx:33 · app/spainretreat/page.tsx:167</p>
+      </div>
+      <a class="ev " href="evidence/desktop-spainretreat-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-spainretreat-00.jpg" alt="Screenshot evidence: React key warning in the dev overlay"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/bali-retreat-centre</code><span>2</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Gallery repeats page photos and includes a murky shot</h3>
+        <p class="d">retreat-1, 3, 7 and 15 appear in both a section and the gallery. Svadhisthana-4 is a dim, blurry statue close-up.</p>
+        <p class="fix"><b>Fix</b> Remove the duplicates and the murky shot, or cut the gallery to six distinct images.</p>
+        <p class="file">app/bali-retreat-centre/page.tsx:15</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bali-retreat-centre-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bali-retreat-centre-02.jpg" alt="Screenshot evidence: Gallery repeats page photos and includes a murky shot"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">congestion</span><span class="tag">mobile</span></div>
+        <h3>Facilities: 1,350px of one-line tiles on mobile</h3>
+        <p class="d">Eight bordered p-6 tiles, each with one short sentence.</p>
+        <p class="fix"><b>Fix</b> Use two columns with <code>p-4</code> on mobile.</p>
+        <p class="file">components/sections/FeatureGrid.tsx:21</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bali-retreat-centre-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bali-retreat-centre-01.jpg" alt="Screenshot evidence: Facilities: 1,350px of one-line tiles on mobile"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/room-options</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="typography">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">typography</span><span class="tag">desktop</span></div>
+        <h3>Room summaries cut off mid-sentence</h3>
+        <p class="d"><code>line-clamp-3</code> produces 'a fitting…' and 'the perfect room to go…', and the titles sit at different heights.</p>
+        <p class="fix"><b>Fix</b> Write summaries of 90 characters or fewer, or replace them with a 'sleeps · from $' line.</p>
+        <p class="file">components/pages/rooms/RoomCards.tsx:34</p>
+      </div>
+      <a class="ev " href="evidence/desktop-room-options-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-room-options-01.jpg" alt="Screenshot evidence: Room summaries cut off mid-sentence"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/room-options/sahasrara-room</code><span>2</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">alignment</span><span class="tag">desktop</span></div>
+        <h3>Lone 'The Royal Room' floats at the far right</h3>
+        <p class="d"><code>intro={room.tier}</code> renders a three-word label at the right edge of the FeatureGrid header, repeating the hero.</p>
+        <p class="fix"><b>Fix</b> Remove it or replace it with real facts ('Sleeps 2 · king bed · garden view').</p>
+        <p class="file">app/room-options/[slug]/page.tsx:47</p>
+      </div>
+      <a class="ev " href="evidence/desktop-room-options_sahasrara-room-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-room-options_sahasrara-room-00.jpg" alt="Screenshot evidence: Lone 'The Royal Room' floats at the far right"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>'Other rooms' cards differ from /room-options</h3>
+        <p class="d">CardGrid shows 'Explore' with no summary, while RoomCards shows 'View room'. Six cards stack before the CTA on mobile.</p>
+        <p class="fix"><b>Fix</b> Reuse RoomCards and show three adjacent rooms plus an 'All rooms' link.</p>
+        <p class="file">app/room-options/[slug]/page.tsx:64</p>
+      </div>
+      <a class="ev " href="evidence/desktop-room-options_sahasrara-room-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-room-options_sahasrara-room-02.jpg" alt="Screenshot evidence: 'Other rooms' cards differ from /room-options"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/retreats</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>Card meta mixes location, duration and category</h3>
+        <p class="d">'Northern NSW', '12 nights' and 'At home' can't be compared, and no card shows a price or next date.</p>
+        <p class="fix"><b>Fix</b> Use one format, 'Location · Length', and add a next date or 'From $' line.</p>
+        <p class="file">app/retreats/page.tsx:39</p>
+      </div>
+      <a class="ev " href="evidence/desktop-retreats-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-retreats-01.jpg" alt="Screenshot evidence: Card meta mixes location, duration and category"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/bookings</code><span>4</span></h2>
+    
+    <article class="f" data-sev="high" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev high">high</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>No price anywhere in the booking flow</h3>
+        <p class="d">DatesBoard supports <code>prices</code>, but no row passes them. 'Shown in the room options' leads to room pages that also have no prices.</p>
+        <p class="fix"><b>Fix</b> Pass prices per row and add 'From $' to RoomCards and room pages.</p>
+        <p class="file">app/bookings/page.tsx:82</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bookings-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bookings-01.jpg" alt="Screenshot evidence: No price anywhere in the booking flow"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>'Dates' column shows non-dates; mobile puts Book last</h3>
+        <p class="d">'Join the waitlist' and 'Annually' sit under a DATES label in large type. On mobile the date and Book button come after 'Learn more', about 650px into each card. The Bali 'Learn more' leaves the site instead of going to /bali-detox-retreat.</p>
+        <p class="fix"><b>Fix</b> Use status pills ('Waitlist open'), add <code>max-md:order-first</code> to the action column, and link to the internal page.</p>
+        <p class="file">components/pages/retreats/DatesBoard.tsx:50-52 · app/bookings/page.tsx:41</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bookings-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bookings-00.jpg" alt="Screenshot evidence: 'Dates' column shows non-dates; mobile puts Book last"></a>
+    </article>
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>'Message from our founders' uses anonymous stock</h3>
+        <p class="d">An Unsplash photo of a woman on a bench stands in for Pat and Kate. The Elite row uses a temple-crowd stock photo.</p>
+        <p class="fix"><b>Fix</b> Use a real founders photo and a real Elite retreat image.</p>
+        <p class="file">app/bookings/page.tsx:88</p>
+      </div>
+      <a class="ev " href="evidence/desktop-bookings-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-bookings-01.jpg" alt="Screenshot evidence: 'Message from our founders' uses anonymous stock"></a>
+    </article>
+    <article class="f" data-sev="low" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">ux</span><span class="tag">mobile</span></div>
+        <h3>Phone number can't be tapped</h3>
+        <p class="d">'+61 450 030 681' is plain text in the CTA band, over a light photo.</p>
+        <p class="fix"><b>Fix</b> Use <code>&lt;a href="tel:+61450030681"&gt;</code> and darken the overlay.</p>
+        <p class="file">app/bookings/page.tsx:101</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-bookings-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-bookings-02.jpg" alt="Screenshot evidence: Phone number can't be tapped"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/services</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Photos don't match the services</h3>
+        <p class="d">The hero is a massage, which isn't one of the nine services, and the mobile crop is a blurry arm. Remote consults are illustrated with an empty bedroom.</p>
+        <p class="fix"><b>Fix</b> Use a consultation or video-call photo and reposition the hero.</p>
+        <p class="file">app/services/page.tsx:39</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-services-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-services-00.jpg" alt="Screenshot evidence: Photos don't match the services"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/services/naturopathic-…</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="consistency">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">consistency</span><span class="tag">desktop + mobile</span></div>
+        <h3>Name, channels and CTA contradict the listing</h3>
+        <p class="d">The card says 'Naturopathic & Nutritional', but the H1 says 'Naturopathic consultations' and the page cross-sells 'Nutritional Counselling'. There are three 'Book a consult' links to a generic form within about 800px, with no length or fee. The testimonial has a typo: 'sincere confidence' should be 'confidante'.</p>
+        <p class="fix"><b>Fix</b> Align the titles, keep one CTA, show '60 min · A$X', and fix the typo.</p>
+        <p class="file">content/services.ts:28,53 · components/pages/services/ServiceIntro.tsx:25</p>
+      </div>
+      <a class="ev " href="evidence/desktop-services_naturopathic-nutritional-consultations-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-services_naturopathic-nutritional-consultations-00.jpg" alt="Screenshot evidence: Name, channels and CTA contradict the listing"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/nourish</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>The offer is unclear</h3>
+        <p class="d">The copy assumes the visitor has already booked ('…your call'). The length is only mentioned inside a card, free or paid is never stated, and the CTA 'Please nourish & support me' goes off-site. The CTA band reuses the massage photo.</p>
+        <p class="fix"><b>Fix</b> Add a facts line ('15-min 1:1 call · Free · 10 guided meditations') and use the CTA label 'Book your 15-min session'.</p>
+        <p class="file">app/nourish/page.tsx:21,45</p>
+      </div>
+      <a class="ev " href="evidence/desktop-nourish-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-nourish-00.jpg" alt="Screenshot evidence: The offer is unclear"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/blog</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">congestion</span><span class="tag">desktop + mobile</span></div>
+        <h3>24-card grid with no filter or pagination</h3>
+        <p class="d">About 18 thumbnails use the same 'LEAN IN' template, so the grid reads as a wall. Excerpts show a double ellipsis ('storytelling….').</p>
+        <p class="fix"><b>Fix</b> Add filter chips (Articles / Lean In / Your Space), show 9 posts plus 'Load more', render episodes as compact rows, and strip the trailing '…' from excerpts.</p>
+        <p class="file">components/pages/blog/PostGrid.tsx:27,46</p>
+      </div>
+      <a class="ev " href="evidence/desktop-blog-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-blog-02.jpg" alt="Screenshot evidence: 24-card grid with no filter or pagination"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/blog/[slug]</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="typography">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">typography</span><span class="tag">desktop + mobile</span></div>
+        <h3>Bold text looks like links</h3>
+        <p class="d"><code>.post-body strong</code> is weight 400 with a green underline highlight, the same as the article links. On mobile the post ends with four repeated retreat CTAs.</p>
+        <p class="fix"><b>Fix</b> Use <code>strong { font-weight:600; background:none }</code> and hide the aside below lg.</p>
+        <p class="file">components/pages/blog/PostBody.tsx:12 · app/blog/[slug]/page.tsx:47</p>
+      </div>
+      <a class="ev " href="evidence/desktop-blog_mental-emotional-wellbeing-02.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-blog_mental-emotional-wellbeing-02.jpg" alt="Screenshot evidence: Bold text looks like links"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/contact-us-enquiries</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="congestion">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">congestion</span><span class="tag">desktop + mobile</span></div>
+        <h3>WhatsApp offered twice; low-contrast helper text</h3>
+        <p class="d">The WhatsApp row is followed by a 'Chat on WhatsApp' pill to the same link. The helper text is earth/60 (3.98:1) and '(optional)' is earth/50 (3.0:1). The Ubud photo is oversaturated and low-res.</p>
+        <p class="fix"><b>Fix</b> Remove the pill, use <code>text-earth/75</code>, and swap in the Tjumpuan ridge photo.</p>
+        <p class="file">app/contact-us-enquiries/page.tsx:68,102 · ContactForm.tsx:125</p>
+      </div>
+      <a class="ev m" href="evidence/mobile-contact-us-enquiries-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/mobile-contact-us-enquiries-00.jpg" alt="Screenshot evidence: WhatsApp offered twice; low-contrast helper text"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/faq</code><span>1</span></h2>
+    
+    <article class="f" data-sev="low" data-cat="ux">
+      <div class="f-main">
+        <div class="tags"><span class="sev low">low</span><span class="tag">ux</span><span class="tag">desktop + mobile</span></div>
+        <h3>Brand repeated in <title>; four answers open on load</h3>
+        <p class="d">The title renders as '… | Natural Instinct Healing | Natural Instinct Healing'. <code>useState(0)</code> opens the first item in every group, and there is no jump nav. The CTA headline runs across guests' faces.</p>
+        <p class="fix"><b>Fix</b> Set <code>title: "Frequently Asked Questions"</code>, start with <code>useState(null)</code>, add group pills, and set the CTA to <code>position="center 20%"</code>.</p>
+        <p class="file">app/faq/page.tsx:10,55 · components/sections/FAQ.tsx:19</p>
+      </div>
+      <a class="ev " href="evidence/desktop-faq-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-faq-01.jpg" alt="Screenshot evidence: Brand repeated in <title>; four answers open on load"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/resources/books-dvds</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="alignment">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">alignment</span><span class="tag">desktop + mobile</span></div>
+        <h3>'Find the book' links jump; covers are different sizes</h3>
+        <p class="d">CTA heights vary with description length, one book has no link, and two covers have white borders that make them look smaller. Two columns at 165px each on mobile are cramped.</p>
+        <p class="fix"><b>Fix</b> Use <code>flex h-full flex-col</code> + <code>mt-auto</code>, crop the covers, and use <code>grid-cols-1 min-[420px]:grid-cols-2</code>.</p>
+        <p class="file">components/pages/resources/BookGrid.tsx:17,33</p>
+      </div>
+      <a class="ev " href="evidence/desktop-resources_books-dvds-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-resources_books-dvds-00.jpg" alt="Screenshot evidence: 'Find the book' links jump; covers are different sizes"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/resources/partners-projects</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="imagery">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">imagery</span><span class="tag">desktop + mobile</span></div>
+        <h3>Hero H1 runs across two faces; logos are uneven</h3>
+        <p class="d">'PARTNERS & PROJECTS' crosses the two women's mouths on a 1000px upscaled photo. The FMTV logo is heavy while Taman Petanu is pale and tiny.</p>
+        <p class="fix"><b>Fix</b> Use a landscape or community scene, and normalise logo visual sizes.</p>
+        <p class="file">app/resources/partners-projects/page.tsx:51,71</p>
+      </div>
+      <a class="ev " href="evidence/desktop-resources_partners-projects-00.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-resources_partners-projects-00.jpg" alt="Screenshot evidence: Hero H1 runs across two faces; logos are uneven"></a>
+    </article></section>
+    <section class="route"><h2 class="rt"><code>/terms-and-conditions</code><span>1</span></h2>
+    
+    <article class="f" data-sev="medium" data-cat="spacing">
+      <div class="f-main">
+        <div class="tags"><span class="sev medium">medium</span><span class="tag">spacing</span><span class="tag">desktop + mobile</span></div>
+        <h3>Nine full-height bands for short legal blocks</h3>
+        <p class="d">Every policy gets an 80px-padded alternating band (4,935px on desktop, 8,180px on mobile). The jump-nav pills stack into five rows on mobile, aren't sticky, and miss 'Exceptions'. The static schedule cards have a hover state.</p>
+        <p class="fix"><b>Fix</b> Use one section with a sticky left TOC and <code>border-t pt-10</code> dividers. Make the nav scroll horizontally on mobile, and remove <code>hover:bg-white</code> from non-links.</p>
+        <p class="file">app/terms-and-conditions/page.tsx:32,45 · FeatureGrid.tsx:35</p>
+      </div>
+      <a class="ev " href="evidence/desktop-terms-and-conditions-01.jpg" target="_blank" title="Open screenshot"><img loading="lazy" src="evidence/desktop-terms-and-conditions-01.jpg" alt="Screenshot evidence: Nine full-height bands for short legal blocks"></a>
+    </article></section>
+</div></main>
+<footer><div class="wrap">Captured with agent-browser 0.38 from a local dev server, with source review. Screenshots are in <code>audit/evidence/</code>.</div></footer>
+<script>
+let sev="all",cat=null;
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  const [k,v]=b.dataset.f.split(":");
+  if(k==="sev"){sev=v;}else{cat=cat===v?null:v;}
+  document.querySelectorAll(".chip").forEach(c=>{const [ck,cv]=c.dataset.f.split(":");c.setAttribute("aria-pressed",String(ck==="sev"?cv===sev:cv===cat));});
+  document.querySelectorAll(".f").forEach(f=>f.classList.toggle("hidden",!((sev==="all"||f.dataset.sev===sev)&&(!cat||f.dataset.cat===cat))));
+  document.querySelectorAll(".route").forEach(r=>r.classList.toggle("hidden",!r.querySelector(".f:not(.hidden)")));
+}));
+</script>
+</body></html>

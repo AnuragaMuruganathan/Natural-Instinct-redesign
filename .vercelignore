@@ -1,0 +1,5 @@
+# Not needed to build or run the site
+audit/
+scripts/
+README.md
+*.tsbuildinfo
