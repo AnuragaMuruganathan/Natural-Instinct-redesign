@@ -27,7 +27,6 @@ export default function AboutPage() {
         variant="editorial"
         image="/images/2013/07/Natural-Instinct-Healing-about.jpg"
         imageAlt="A Balinese blessing ceremony in the garden of the retreat centre"
-        eyebrow="About us"
         title="Our story"
         text="Our mission is to make the world a better place — one person at a time."
         ctas={[

@@ -38,7 +38,6 @@ export default function SuperfoodCleansePage() {
         variant="split"
         image="/images/2016/02/Bali-fasting-day-8.jpg"
         imageAlt="Raw oat and goji bliss balls on a painted plate"
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Superfood Cleanse"
         text="Our Bali ‘Feel aLIVE’ retreat: delicious superfood and raw liquid meals that sustain your body while your digestive system rests."
         facts={[

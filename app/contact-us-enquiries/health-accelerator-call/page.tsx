@@ -23,7 +23,6 @@ export default function HealthAcceleratorPage() {
       <PageHero
         variant="split"
         image="/images/2020/03/support.jpg"
-        eyebrow={{ label: "Contact", href: "/contact-us-enquiries" }}
         title="Health accelerator call"
         text="You hold your health as a priority. Let’s connect and see how we can help you reach your full potential."
         facts={[

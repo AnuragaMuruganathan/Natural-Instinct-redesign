@@ -33,7 +33,6 @@ export default function RawFoodRetreat() {
         variant="split"
         image="/images/2012/01/home-bali-superfood-retreat-web.jpg"
         imageAlt="Carrots, lemons and avocado on a chopping board"
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali raw live food retreat"
         text="Simply Raw: cleanse body, mind and spirit while eating food in its original state, as nature intended."
         facts={[

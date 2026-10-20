@@ -15,12 +15,10 @@ export const metadata: Metadata = {
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export default function FaqPage() {
-  const total = faqGroups.reduce((n, g) => n + g.items.length, 0);
   return (
     <>
       <PageHero
         variant="plain"
-        eyebrow={`${total} answers · ${faqGroups.length} topics`}
         title="Questions & answers"
         text="Everything guests usually ask before joining us. Can’t find yours? We’ll happily answer."
         ctas={[{ label: "Ask us", href: "/contact-us-enquiries" }]}

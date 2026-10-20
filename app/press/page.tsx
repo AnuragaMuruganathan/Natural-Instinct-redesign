@@ -36,7 +36,6 @@ export default function PressPage() {
         variant="editorial"
         image="/images/2013/12/retreat-5-web.jpg"
         imageAlt="Cushioned day bed looking out to the palms at the retreat centre"
-        eyebrow={{ label: "About us", href: "/about-us" }}
         title="Press & awards"
         text="A world-renowned health retreat centre, celebrated by industry as a leader in detox, health and wellness in Asia."
         ctas={[{ label: "Read the coverage", href: "#coverage" }]}

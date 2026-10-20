@@ -20,7 +20,6 @@ export default function BaliYogaRetreat() {
         image="/images/2016/02/Bali-fasting-day-4.jpg"
         imageAlt="Guests holding a yoga pose with arms outstretched"
         position="30% center"
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Yoga Retreat"
         text="Tailored group yoga retreats in Bali — a holistic approach to mind, body, heart and soul."
         facts={[

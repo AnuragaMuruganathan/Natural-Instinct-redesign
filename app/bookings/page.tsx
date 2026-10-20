@@ -23,7 +23,6 @@ export default function Bookings() {
     <>
       <PageHero
         variant="plain"
-        eyebrow="Dates & booking"
         title="Bookings"
         text="Retreat dates for Bali, Australia and Spain. Spaces are limited and retreats often sell out well in advance — waitlist members hear about new dates first."
         ctas={[

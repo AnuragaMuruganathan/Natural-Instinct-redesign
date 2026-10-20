@@ -19,7 +19,6 @@ export default function TestimonialsPage() {
         variant="editorial"
         image="/images/2016/02/Bali-fasting-day-11.jpg"
         imageAlt="Retreat guests waving from the breakfast table"
-        eyebrow="Testimonials"
         title="In our guests’ words"
         text="Real people, real names, real photos — whose lives changed on retreat with us."
         ctas={[

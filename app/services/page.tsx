@@ -18,7 +18,6 @@ export default function ServicesPage() {
         variant="editorial"
         image="/images/2016/02/bali-transformation-retreat-2.jpg"
         position="60% 40%"
-        eyebrow="Nine therapies · in person or online"
         title="Our therapy services"
         text="Naturopathy, nutrition and energy healing — one-to-one support for body, mind and spirit."
         ctas={[{ label: "Book a consult", href: "/contact-us-enquiries" }]}

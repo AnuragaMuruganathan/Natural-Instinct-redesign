@@ -42,7 +42,6 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
         image={room.hero}
         imageAlt={`${room.name} at Griya Sekar Sari, Ubud`}
         position={room.heroPosition}
-        eyebrow={{ label: "Room options", href: "/room-options" }}
         title={room.name}
         text={room.summary}
         facts={[

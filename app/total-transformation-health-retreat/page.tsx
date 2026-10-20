@@ -31,7 +31,6 @@ export default function TotalTransformation() {
         image="/images/2016/02/bali-transformation-retreat-home.jpg"
         imageAlt="A guest receiving a head massage in the retreat garden"
         position="62% center"
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Total Transformation"
         text="The “Rolls Royce” of fasting, detox and healthy food experiences: a pre-fast superfood cleanse followed by our ten-day fast."
         facts={[

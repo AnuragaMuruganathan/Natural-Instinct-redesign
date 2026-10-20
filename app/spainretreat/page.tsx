@@ -54,7 +54,6 @@ export default function SpainRetreat() {
       <PageHero
         size="full"
         image={HERO}
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Spain Fasting Detox Retreat"
         text="Cleanse your body, clear your mind and create your lifestyle — at a Mediterranean finca on the island of Mallorca."
         facts={[

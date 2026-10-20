@@ -16,7 +16,6 @@ export default function NourishPage() {
     <>
       <PageHero
         variant="editorial"
-        eyebrow="15 minute session · 10 meditations"
         image="/images/2016/02/Bali-fasting-day-2.jpg"
         title="Nourish & support"
         text="Your Nourish & Support session, plus the Nourish & Support Bundle with 10 meditations between now and your call."

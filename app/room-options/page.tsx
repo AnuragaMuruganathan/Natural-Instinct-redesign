@@ -19,7 +19,6 @@ export default function RoomOptionsPage() {
         variant="split"
         image="/images/2013/10/Manipura-8-web.jpg"
         imageAlt="View over the palms and gardens from the Manipura Room balcony"
-        eyebrow={{ label: "Bali retreat centre", href: "/bali-retreat-centre" }}
         title="Room options"
         text="Tiered accommodation for guests from all walks of life. Each room is named after a chakra, and no two are the same."
         ctas={[

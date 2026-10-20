@@ -24,7 +24,6 @@ export default function DetoxChallengePage() {
         image="/images/2016/02/Bali-fasting-day-7.jpg"
         imageAlt="Cupped hands catching falling water"
         position="70% center"
-        eyebrow="Free video series"
         title="5 day detox challenge"
         text="Challenge yourself to reach your full health potential, with our free detox video series."
         facts={[

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Photo from "@/components/ui/Photo";
 import Parallax from "@/components/motion/Parallax";
 import MaskReveal from "@/components/motion/MaskReveal";
@@ -7,7 +6,6 @@ import HeroTitle from "./HeroTitle";
 
 type Cta = { label: string; href: string };
 type Fact = { label: string; value: string };
-type Eyebrow = string | { label: string; href: string };
 
 /**
  * Page opener in four layouts:
@@ -22,7 +20,6 @@ export default function PageHero({
   image,
   title,
   text,
-  eyebrow,
   facts,
   ctas = [],
   size = "tall",
@@ -34,7 +31,6 @@ export default function PageHero({
   image?: string;
   title: string;
   text?: string;
-  eyebrow?: Eyebrow;
   /** Short label/value pairs shown under the intro (dates, length, location…). */
   facts?: Fact[];
   ctas?: Cta[];
@@ -46,7 +42,7 @@ export default function PageHero({
   imageAlt?: string;
 }) {
   if (variant === "image" && image) {
-    return <ImageHero {...{ image, title, text, eyebrow, facts, ctas, size, position, align }} />;
+    return <ImageHero {...{ image, title, text, facts, ctas, size, position, align }} />;
   }
 
   const buttons = ctas.length > 0 && (
@@ -64,7 +60,6 @@ export default function PageHero({
       <section data-hero="light" className="bg-paper text-earth">
         <div className="grid md:min-h-[88svh] md:grid-cols-12">
           <div className="container-x flex flex-col justify-end pb-12 pt-10 md:col-span-6 md:max-w-none md:pb-16 md:pl-[max(2.5rem,calc((100vw_-_1320px)/2_+_2.5rem))] md:pr-12 md:pt-36 lg:col-span-7 lg:pr-16">
-            <EyebrowLine eyebrow={eyebrow} />
             <HeroTitle text={title} className="h-xl max-w-3xl uppercase md:text-[clamp(2.4rem,4.6vw,4.4rem)]" />
             {text && <p className="lede mt-6 max-w-xl text-earth/75">{text}</p>}
             <FactRow facts={facts} />
@@ -82,7 +77,6 @@ export default function PageHero({
     return (
       <section data-hero="light" className="bg-paper pt-28 text-earth md:pt-40">
         <div className="container-x">
-          <EyebrowLine eyebrow={eyebrow} />
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
             <HeroTitle text={title} className="display md:col-span-8" />
             {(text || buttons) && (
@@ -110,7 +104,6 @@ export default function PageHero({
     <section data-hero="light" className="bg-sand pb-12 pt-28 text-earth md:pb-16 md:pt-40">
       <div className="container-x grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
         <div className="md:col-span-8">
-          <EyebrowLine eyebrow={eyebrow} />
           <HeroTitle text={title} className="h-xl max-w-4xl uppercase md:text-[clamp(2.6rem,5vw,4.6rem)]" />
         </div>
         {(text || buttons) && (
@@ -126,23 +119,6 @@ export default function PageHero({
         </div>
       )}
     </section>
-  );
-}
-
-function EyebrowLine({ eyebrow, dark = false }: { eyebrow?: Eyebrow; dark?: boolean }) {
-  if (!eyebrow) return null;
-  const cls = `mb-5 inline-flex items-center gap-3 text-eyebrow uppercase tracking-[0.2em] ${dark ? "text-white/85" : "text-leaf-deep"}`;
-  const dash = <span aria-hidden className={`h-px w-8 ${dark ? "bg-white/60" : "bg-leaf-deep/60"}`} />;
-  return typeof eyebrow === "string" ? (
-    <p className={cls}>
-      {dash}
-      {eyebrow}
-    </p>
-  ) : (
-    <Link href={eyebrow.href} className={`${cls} min-h-11 transition-opacity hover:opacity-70`}>
-      {dash}
-      {eyebrow.label}
-    </Link>
   );
 }
 
@@ -165,7 +141,6 @@ function ImageHero({
   image,
   title,
   text,
-  eyebrow,
   facts,
   ctas,
   size,
@@ -175,7 +150,6 @@ function ImageHero({
   image: string;
   title: string;
   text?: string;
-  eyebrow?: Eyebrow;
   facts?: Fact[];
   ctas: Cta[];
   size: "full" | "tall" | "short";
@@ -196,7 +170,6 @@ function ImageHero({
           align === "center" ? "items-center justify-center text-center" : "justify-end"
         }`}
       >
-        <EyebrowLine eyebrow={eyebrow} dark />
         <HeroTitle text={title} className={`display max-w-5xl ${align === "center" ? "mx-auto" : ""}`} />
         {(text || ctas.length > 0) && (
           <div className={`mt-6 flex flex-col gap-8 md:mt-8 ${align === "center" ? "items-center" : "items-start"}`}>

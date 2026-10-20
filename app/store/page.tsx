@@ -19,7 +19,6 @@ export default function StorePage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow="Store"
         title="Cleanse at home"
         text="The tools, guides and supplements from our retreats, packed for your own kitchen. Free shipping in Australia."
       />

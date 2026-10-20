@@ -46,7 +46,6 @@ export default function BaliDetoxRetreat() {
       <PageHero
         size="full"
         image={HERO}
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Fasting Detox Retreat"
         text="Our award-winning signature program in Ubud — a fasting detox that cleanses body, mind and spirit."
         facts={[

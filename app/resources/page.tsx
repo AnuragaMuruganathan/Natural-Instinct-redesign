@@ -18,7 +18,6 @@ export default function ResourcesPage() {
     <>
       <PageHero
         variant="editorial"
-        eyebrow="Online learning, retreats & courses"
         image="/images/2020/03/sage-friedman-HS5CLnQbCOc-unsplash.jpg"
         position="center 60%"
         title="Sustainable wellness"

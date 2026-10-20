@@ -32,7 +32,6 @@ export default function BaliRetreatCentrePage() {
       <PageHero
         size="tall"
         image={HERO}
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Retreat Centre"
         text="Griya Sekar Sari, our secluded sanctuary in central Ubud: a space for health, healing, transformation, relaxation and personal growth."
         ctas={[

@@ -19,7 +19,6 @@ export default async function BlogPage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow="Articles · podcast · meditations"
         title="Articles & episodes"
         text="Stories, tools and podcast episodes on detox, healing and coming back home to yourself."
         ctas={[{ label: "Lean In podcast", href: "/lean-in" }]}

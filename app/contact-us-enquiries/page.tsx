@@ -25,7 +25,6 @@ export default function ContactPage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow="Contact"
         title="Reach out"
         text="We are here for you, and because of you. Ask us anything about retreats, programs or consultations."
       />

@@ -22,7 +22,6 @@ export default function Retreats() {
         variant="editorial"
         image="/images/2016/02/Bali-fasting-day-5.jpg"
         imageAlt="Guests resting by the pool at the Bali retreat centre"
-        eyebrow="Nine programs · three countries"
         title="Retreat programs"
         text="Detox, fasting and yoga programs in serene settings across Bali, Australia and Spain — or from home."
         ctas={[

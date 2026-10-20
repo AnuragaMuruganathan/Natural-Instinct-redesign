@@ -40,7 +40,6 @@ export default async function MemberPage({ params }: { params: Promise<{ member:
         image={photoHero ? m.photo : heroes[m.slug] ?? "/images/2013/12/retreat-17-web.jpg"}
         imageAlt={photoHero ? `Portrait of ${m.name}` : "The Natural Instinct Healing retreat centre in Ubud"}
         position={photoHero ? "center 25%" : undefined}
-        eyebrow={{ label: "Our team", href: "/about-us#meet-the-team" }}
         title={m.name}
         text={m.intro}
         facts={[{ label: "Role", value: m.role }]}

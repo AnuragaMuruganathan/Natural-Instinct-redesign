@@ -38,7 +38,6 @@ export default async function ServicePage({ params }: Props) {
         image={s.hero ?? s.image}
         position={s.position}
         imageAlt={s.title}
-        eyebrow={{ label: "Services", href: "/services" }}
         title={s.heroTitle}
         text={s.lede}
         ctas={[

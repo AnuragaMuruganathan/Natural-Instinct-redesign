@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import CardGrid from "@/components/sections/CardGrid";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -35,13 +34,6 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <div className="md:col-span-6 lg:col-span-5 lg:col-start-8">
             <div className="md:sticky md:top-28">
-              <Link
-                href="/store"
-                className="mb-5 inline-flex min-h-11 items-center gap-3 text-eyebrow uppercase tracking-[0.2em] text-leaf-deep transition-opacity hover:opacity-70"
-              >
-                <span aria-hidden className="h-px w-8 bg-leaf-deep/60" />
-                Store
-              </Link>
               <h1 className="h-xl uppercase">{p.name}</h1>
               <p className="mt-2 text-earth/70">{p.tagline}</p>
               <p className="mt-6 text-[1.75rem] tabular-nums">

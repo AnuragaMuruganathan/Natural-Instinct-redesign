@@ -35,7 +35,6 @@ export default function TermsPage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow="Policies"
         title="Terms & conditions"
         text="No heavy fine print: our conditions are lighter than most retreat venues, yet industry standard."
       />

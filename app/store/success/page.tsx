@@ -43,10 +43,6 @@ export default async function SuccessPage({ searchParams }: Props) {
         {order ? (
           <>
             <ClearCart />
-            <p className="mb-5 inline-flex items-center gap-3 text-eyebrow uppercase tracking-[0.2em] text-leaf-deep">
-              <span aria-hidden className="h-px w-8 bg-leaf-deep/60" />
-              Order confirmed
-            </p>
             <h1 className="h-xl uppercase">Thank you</h1>
             <p className="lede mt-5 text-earth/75">
               Your payment went through{order.email ? ` and a receipt is on its way to ${order.email}` : ""}.

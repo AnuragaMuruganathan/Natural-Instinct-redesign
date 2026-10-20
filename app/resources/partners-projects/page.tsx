@@ -48,7 +48,6 @@ export default function PartnersPage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow={{ label: "Resources", href: "/resources" }}
         title="Partners & projects"
         text="Social entrepreneurs, industry leaders and projects that carry our big stamp of approval."
       />

@@ -29,7 +29,6 @@ export default function BooksPage() {
     <>
       <PageHero
         variant="plain"
-        eyebrow={{ label: "Resources", href: "/resources" }}
         title="Books & DVDs"
         text="Educational, inspiring and empowering reads to expand your knowledge and inspire a healthy lifestyle."
       />

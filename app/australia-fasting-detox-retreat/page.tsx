@@ -58,7 +58,6 @@ export default function AustraliaRetreat() {
       <PageHero
         size="tall"
         image="/images/2019/01/123_0850_Gymea_Retreat_Magnesium_Pool.jpg"
-        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Australia Fasting Detox Retreat"
         text="Seven nights at Gymea Eco Retreat, at the base of majestic Mt Warning in Northern NSW. Unwind, reset your nervous system and get your mojo back."
         facts={[
