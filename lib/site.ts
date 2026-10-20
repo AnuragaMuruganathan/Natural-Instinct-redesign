@@ -15,9 +15,7 @@ export const site = {
     { label: "Twitter", href: "https://twitter.com/NIHealing" },
   ],
   external: {
-    store: `${LIVE}/shop/`,
     virtual: "https://go.naturalinstincthealing.com/VirtualDetoxRetreat",
-    cart: `${LIVE}/cart/`,
   },
 } as const;
 
@@ -63,7 +61,7 @@ export const nav: NavGroup[] = [
       { label: "Services & Consultations", href: "/services" },
     ],
   },
-  { label: "Store", href: site.external.store, links: [] },
+  { label: "Store", href: "/store", links: [] },
   { label: "Contact", href: "/contact-us-enquiries", links: [] },
 ];
 
@@ -96,7 +94,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Lean In Podcast", href: "/lean-in" },
       { label: "Articles", href: "/blog" },
       { label: "Services", href: "/services" },
-      { label: "Store", href: site.external.store, external: true },
+      { label: "Store", href: "/store" },
     ],
   },
 ];

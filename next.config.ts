@@ -20,8 +20,11 @@ const nextConfig: NextConfig = {
       { source: "/about-us/meet-the-team-2", destination: "/about-us#meet-the-team", permanent: true },
       { source: "/teachers", destination: "/about-us#meet-the-team", permanent: true },
       { source: "/programs", destination: "/retreats", permanent: true },
-      { source: "/store", destination: "https://naturalinstincthealing.com/shop/", permanent: false },
-      { source: "/shop", destination: "https://naturalinstincthealing.com/shop/", permanent: false },
+      // Old WooCommerce shop URLs now live in the built-in store.
+      { source: "/shop", destination: "/store", permanent: true },
+      { source: "/cart", destination: "/store/cart", permanent: true },
+      { source: "/checkout", destination: "/store/cart", permanent: true },
+      { source: "/product/:slug", destination: "/store/:slug", permanent: true },
     ];
   },
 };

@@ -7,6 +7,26 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import { AnimatePresence, motion } from "framer-motion";
 import { nav, type NavGroup, type NavLink } from "@/lib/site";
 import { getLenis } from "@/components/motion/SmoothScroll";
+import { useCart } from "@/components/store/CartProvider";
+
+/** Cart icon with item count. Hidden until the saved cart is read, so the badge never flickers. */
+function CartLink({ className = "" }: { className?: string }) {
+  const { count, ready } = useCart();
+  const label = ready && count ? `Cart, ${count} item${count === 1 ? "" : "s"}` : "Cart";
+  return (
+    <Link href="/store/cart" aria-label={label} className={`relative flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-70 ${className}`}>
+      <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" />
+        <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+      </svg>
+      {ready && count > 0 && (
+        <span aria-hidden className="absolute right-0.5 top-0.5 flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-leaf px-1 text-[0.7rem] leading-none text-earth tabular-nums">
+          {count}
+        </span>
+      )}
+    </Link>
+  );
+}
 
 function A({ link, className, onClick }: { link: NavLink; className?: string; onClick?: () => void }) {
   const ext = link.external || /^https?:/.test(link.href);
@@ -204,7 +224,7 @@ export default function Header() {
       } ${tone}`}
       onMouseLeave={leave}
     >
-      <div className="container-x relative z-10 flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
+      <div className="container-x relative z-10 flex h-[72px] items-center justify-between gap-3 md:h-[84px] md:gap-6">
         <Link href="/" aria-label="Natural Instinct Healing — home" className="relative flex shrink-0 items-center gap-3">
           {solid ? (
             <Image src="/images/brand/mark.png" alt="" width={125} height={120} className="h-9 w-auto md:h-10" priority />
@@ -260,10 +280,11 @@ export default function Header() {
               <A key={g.label} link={g} className={navItem} />
             ),
           )}
+          <CartLink className="ml-2" />
           <Link
             href="/bookings"
             onMouseEnter={leave}
-            className={`ml-4 inline-flex h-12 items-center rounded-full px-7 text-[0.9rem] uppercase tracking-[0.16em] xl:text-[0.95rem] transition-colors duration-300 ${
+            className={`ml-2 inline-flex h-12 items-center rounded-full px-7 text-[0.9rem] uppercase tracking-[0.16em] xl:text-[0.95rem] transition-colors duration-300 ${
               solid
                 ? "bg-leaf text-earth hover:bg-earth hover:text-white"
                 : "bg-white text-earth hover:bg-leaf hover:text-earth light-hero:bg-leaf light-hero:hover:bg-earth light-hero:hover:text-white"
@@ -273,10 +294,12 @@ export default function Header() {
           </Link>
         </nav>
 
+        <div className="relative z-10 flex items-center gap-1 lg:hidden">
+        {!mobile && <CartLink />}
         <button
           ref={toggleRef}
           type="button"
-          className="relative z-10 flex h-11 w-11 items-center justify-center lg:hidden"
+          className="relative z-10 flex h-11 w-11 items-center justify-center"
           aria-label={mobile ? "Close menu" : "Open menu"}
           aria-expanded={mobile}
           aria-controls="mobile-menu"
@@ -287,6 +310,7 @@ export default function Header() {
             <span className={`absolute bottom-0 left-0 h-px w-6 bg-current transition-transform duration-300 ${mobile ? "-translate-y-1.5 -rotate-45" : ""}`} />
           </span>
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

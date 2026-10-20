@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import MotionProvider from "@/components/motion/MotionProvider";
+import { CartProvider } from "@/components/store/CartProvider";
 import "./globals.css";
 
 // Neuzeit Grotesk (the logo & original site face) is a licensed Adobe font;
@@ -38,9 +39,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <SmoothScroll />
         <MotionProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <CartProvider>
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </CartProvider>
         </MotionProvider>
       </body>
     </html>
