@@ -33,7 +33,10 @@ export default function PressPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
         image="/images/2013/12/retreat-5-web.jpg"
+        imageAlt="Cushioned day bed looking out to the palms at the retreat centre"
+        eyebrow={{ label: "About us", href: "/about-us" }}
         title="Press & awards"
         text="A world-renowned health retreat centre, celebrated by industry as a leader in detox, health and wellness in Asia."
         ctas={[{ label: "Read the coverage", href: "#coverage" }]}
@@ -58,10 +61,12 @@ export default function PressPage() {
         <PressGrid title="Press & media coverage" items={press} />
       </div>
 
+      <LogoMarquee title="Awards for our Bali retreat centre" logos={awards} tone="mist" />
+
       <FeatureGrid
         title="Industry awards"
         intro="We began with a team of three, one juicer, a dream and a lot of support from family and friends. Now it’s time to give our team recognition from industry."
-        tone="mist"
+        tone="sand"
         cols={3}
         items={[
           { title: "Luxury Wellness Centre — Asia Continent Winner", text: "World Luxury Spa Awards · 2020" },
@@ -73,10 +78,7 @@ export default function PressPage() {
         ]}
       />
 
-      <LogoMarquee title="Awards for our Bali retreat centre" logos={awards} />
-
       <CTABand
-        image="/images/2013/12/retreat-3-web.jpg"
         title="Media enquiries"
         text="For interviews, features or speaking with Kate Reardon, get in touch."
         cta={{ label: "Contact us", href: "/contact-us-enquiries" }}

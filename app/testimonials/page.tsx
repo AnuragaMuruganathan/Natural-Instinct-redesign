@@ -16,7 +16,10 @@ export default function TestimonialsPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
         image="/images/2016/02/Bali-fasting-day-11.jpg"
+        imageAlt="Retreat guests waving from the breakfast table"
+        eyebrow="Testimonials"
         title="In our guests’ words"
         text="Real people, real names, real photos — whose lives changed on retreat with us."
         ctas={[
@@ -25,7 +28,9 @@ export default function TestimonialsPage() {
         ]}
       />
 
-      <Testimonials title="Lives transformed" items={featured} tone="mist" />
+      <div id="stories" className="scroll-mt-20">
+        <TestimonialWall title="Stories from the retreat" stories={stories} />
+      </div>
 
       <VideoBlock
         title="Video testimonials"
@@ -35,9 +40,7 @@ export default function TestimonialsPage() {
         tone="earth"
       />
 
-      <div id="stories" className="scroll-mt-20">
-        <TestimonialWall title="Stories from the retreat" stories={stories} />
-      </div>
+      <Testimonials title="Lives transformed" items={featured} tone="mist" />
 
       <CTABand
         image="/images/2013/12/retreat-3-web.jpg"

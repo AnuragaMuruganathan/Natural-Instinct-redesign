@@ -38,18 +38,24 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <PageHero
-        size="tall"
+        variant="split"
         image={room.hero}
+        imageAlt={`${room.name} at Griya Sekar Sari, Ubud`}
         position={room.heroPosition}
+        eyebrow={{ label: "Room options", href: "/room-options" }}
         title={room.name}
-        text={`${room.tier}. ${room.summary}`}
+        text={room.summary}
+        facts={[
+          { label: "Room type", value: room.tier.replace(/^The /, "") },
+          { label: "Where", value: "Griya Sekar Sari, Ubud" },
+        ]}
         ctas={[
           { label: "Book your retreat", href: "/bookings" },
           { label: "All room options", href: "/room-options" },
         ]}
       />
 
-      <FeatureGrid title="In the room" items={room.features} cols={cols} tone="paper" />
+      <FeatureGrid title="In the room" items={room.features} cols={cols} tone="mist" />
 
       <SplitFeature
         image={room.chakra.image}
@@ -62,21 +68,17 @@ export default async function RoomPage({ params }: { params: Promise<{ slug: str
 
       <Gallery
         title={`Inside ${room.name}`}
-        tone="mist"
+        tone="paper"
         images={gallery.map((src, i) => ({ src, alt: `${room.name} photo ${i + 1}` }))}
       />
 
-      <RoomCards title="Other rooms" intro="Every room is named after a chakra. No two are the same." rooms={others} />
-      <div className="bg-paper pb-16 md:pb-20">
-        <div className="container-x">
-          <Button href="/room-options" variant="ghost">
-            All rooms
-          </Button>
-        </div>
-      </div>
+      <RoomCards title="Other rooms" intro="Every room is named after a chakra. No two are the same." rooms={others} tone="sand">
+        <Button href="/room-options" variant="ghost">
+          All rooms
+        </Button>
+      </RoomCards>
 
       <CTABand
-        image="/images/2013/12/retreat-3-web.jpg"
         title="Take the next step"
         text="Choose your retreat program, then reserve your room online."
         cta={{ label: "Go to online booking", href: "/bookings" }}

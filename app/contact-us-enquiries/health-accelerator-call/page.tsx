@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
-import StatsBand from "@/components/sections/StatsBand";
 import CTABand from "@/components/sections/CTABand";
 import Button from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
@@ -22,23 +21,20 @@ export default function HealthAcceleratorPage() {
   return (
     <>
       <PageHero
-        size="short"
+        variant="split"
         image="/images/2020/03/support.jpg"
+        eyebrow={{ label: "Contact", href: "/contact-us-enquiries" }}
         title="Health accelerator call"
         text="You hold your health as a priority. Let’s connect and see how we can help you reach your full potential."
+        facts={[
+          { label: "One-to-one call", value: "30 min" },
+          { label: "Valued at", value: "$97" },
+          { label: "Currently offered", value: "Free" },
+        ]}
         ctas={[{ label: "Book your call", href: "#book" }]}
       />
 
-      <StatsBand
-        tone="leaf"
-        stats={[
-          { value: "30 min", label: "One-to-one call" },
-          { value: "$97", label: "Valued at" },
-          { value: "Free", label: "Currently offered" },
-        ]}
-      />
-
-      <section id="book" className="bg-paper section scroll-mt-20">
+      <section id="book" className="bg-mist section scroll-mt-20">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 className="h-xl uppercase">Book your call</h2>
@@ -67,14 +63,14 @@ export default function HealthAcceleratorPage() {
                 <Button href={site.whatsappHref} variant="ghost-light">WhatsApp</Button>
               </div>
             </div>
-            <div className="rounded-sm border border-earth/15 p-6 md:p-8">
+            <div className="rounded-sm border border-earth/15 bg-paper p-6 md:p-8">
               <h3 className="text-[1.2rem] uppercase tracking-[0.04em]">Pre-call form</h3>
               <p className="mt-2 text-earth/70">Complete it once your time is set, and we’re ready to go.</p>
               <div className="mt-5">
                 <Button href={PRECALL_FORM} variant="ghost">Open the form</Button>
               </div>
             </div>
-            <div className="rounded-sm bg-mist p-6 md:p-8">
+            <div className="rounded-sm bg-sand p-6 md:p-8">
               <h3 className="text-[1.2rem] uppercase tracking-[0.04em]">Prefer email?</h3>
               <p className="mt-2 text-earth/70">Write to us any time.</p>
               <a href={`mailto:${site.email}?subject=${encodeURIComponent("Health Accelerator call")}`} className="mt-5 inline-flex min-h-11 items-center break-all text-leaf-deep underline underline-offset-4">
@@ -86,7 +82,6 @@ export default function HealthAcceleratorPage() {
       </section>
 
       <CTABand
-        image="/images/2013/12/retreat-15-web.jpg"
         title="Come back home to yourself"
         text="Award-winning fasting & detox retreats in Bali, Australia and Spain."
         cta={{ label: "Contact us", href: "/contact-us-enquiries" }}

@@ -16,8 +16,10 @@ export default function RoomOptionsPage() {
   return (
     <>
       <PageHero
-        size="tall"
+        variant="split"
         image="/images/2013/10/Manipura-8-web.jpg"
+        imageAlt="View over the palms and gardens from the Manipura Room balcony"
+        eyebrow={{ label: "Bali retreat centre", href: "/bali-retreat-centre" }}
         title="Room options"
         text="Tiered accommodation for guests from all walks of life. Each room is named after a chakra, and no two are the same."
         ctas={[
@@ -26,8 +28,9 @@ export default function RoomOptionsPage() {
         ]}
       />
 
-      <div id="rooms">
+      <div id="rooms" className="scroll-mt-20">
         <RoomCards
+          tone="mist"
           title="Pick your room"
           intro="From the Royal Room’s private top floor to our Shared Rooms, choose the space that suits you."
           rooms={rooms}
@@ -46,7 +49,7 @@ export default function RoomOptionsPage() {
           "His wife Ricka carried on his dream to see it come to life",
         ]}
         cta={{ label: "Explore the retreat centre", href: "/bali-retreat-centre" }}
-        tone="mist"
+        tone="sand"
       />
 
       <CTABand

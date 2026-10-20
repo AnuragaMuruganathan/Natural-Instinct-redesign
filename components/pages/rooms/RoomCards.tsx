@@ -4,9 +4,23 @@ import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import type { Room } from "@/content/rooms";
 
 /** All seven rooms in a gapless grid: the first card spans two columns so 7 tiles fill 2 rows of 4. */
-export default function RoomCards({ title, intro, rooms }: { title: string; intro?: string; rooms: Room[] }) {
+export default function RoomCards({
+  title,
+  intro,
+  rooms,
+  tone = "paper",
+  children,
+}: {
+  title: string;
+  intro?: string;
+  rooms: Room[];
+  tone?: "paper" | "mist" | "sand";
+  /** Optional row under the grid (e.g. an "All rooms" link). */
+  children?: React.ReactNode;
+}) {
+  const bg = tone === "mist" ? "bg-mist" : tone === "sand" ? "bg-sand" : "bg-paper";
   return (
-    <section className="bg-paper section">
+    <section className={`${bg} section`}>
       <div className="container-x">
         <div className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
           <h2 className="h-xl max-w-2xl uppercase">{title}</h2>
@@ -47,6 +61,7 @@ export default function RoomCards({ title, intro, rooms }: { title: string; intr
             </StaggerItem>
           ))}
         </Stagger>
+        {children && <div className="mt-8 md:mt-10">{children}</div>}
       </div>
     </section>
   );

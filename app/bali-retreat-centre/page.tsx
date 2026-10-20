@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 const HERO = "/images/2013/12/retreat-1-web.jpg";
-/** Photos already used in the page's hero, sections and CTA — kept out of the gallery. */
-const SECTION_IMAGES = [HERO, "/images/2013/12/retreat-15-web.jpg", "/images/2013/12/retreat-7-web.jpg", "/images/2013/12/retreat-3-web.jpg"];
+/** Photos already used in the page's hero and split sections — kept out of the gallery. */
+const SECTION_IMAGES = [HERO, "/images/2013/12/retreat-15-web.jpg", "/images/2013/12/retreat-7-web.jpg"];
 
 const gallery = [
+  "/images/2013/12/retreat-3-web.jpg",
   "/images/2013/12/retreat-17-web.jpg",
   "/images/2013/12/IMG_2728.jpg",
   "/images/2013/12/retreat-5-web.jpg",
@@ -31,6 +32,7 @@ export default function BaliRetreatCentrePage() {
       <PageHero
         size="tall"
         image={HERO}
+        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Retreat Centre"
         text="Griya Sekar Sari, our secluded sanctuary in central Ubud: a space for health, healing, transformation, relaxation and personal growth."
         ctas={[
@@ -38,8 +40,6 @@ export default function BaliRetreatCentrePage() {
           { label: "Book your retreat", href: "/bookings" },
         ]}
       />
-
-      <Statement text="Guests call it an ‘oasis’, ‘Narnia’, a ‘safe bubble’ and, above all, a safe environment to let go and heal." />
 
       <SplitFeature
         image="/images/2013/12/retreat-15-web.jpg"
@@ -51,11 +51,13 @@ export default function BaliRetreatCentrePage() {
         tone="mist"
       />
 
+      <Gallery title="The grounds" tone="earth" images={gallery.map((src) => ({ src, alt: "Griya Sekar Sari retreat centre, Ubud" }))} />
+
       <FeatureGrid
         title="Facilities"
         intro="Traditional Balinese and Javanese architecture, with all the luxuries of Western standards."
         cols={4}
-        tone="paper"
+        tone="sand"
         items={[
           { title: "Pool", text: "Laze poolside between sessions." },
           { title: "Yoga pavilion", text: "Home to our daily yoga classes." },
@@ -68,7 +70,7 @@ export default function BaliRetreatCentrePage() {
         ]}
       />
 
-      <Gallery title="The grounds" tone="earth" images={gallery.map((src) => ({ src, alt: "Griya Sekar Sari retreat centre, Ubud" }))} />
+      <Statement text="Guests call it an ‘oasis’, ‘Narnia’, a ‘safe bubble’ and, above all, a safe environment to let go and heal." />
 
       <SplitFeature
         image="/images/2013/12/retreat-7-web.jpg"
@@ -81,11 +83,10 @@ export default function BaliRetreatCentrePage() {
           "Full seclusion in a central location",
         ]}
         reverse
-        tone="sand"
+        tone="mist"
       />
 
       <CTABand
-        image="/images/2013/12/retreat-3-web.jpg"
         title="Take the next step"
         text="Find the room that suits you, then book your retreat."
         cta={{ label: "View room options", href: "/room-options" }}

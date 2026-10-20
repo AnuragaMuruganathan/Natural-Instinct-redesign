@@ -15,8 +15,10 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
         image="/images/2016/02/bali-transformation-retreat-2.jpg"
         position="60% 40%"
+        eyebrow="Nine therapies · in person or online"
         title="Our therapy services"
         text="Naturopathy, nutrition and energy healing — one-to-one support for body, mind and spirit."
         ctas={[{ label: "Book a consult", href: "/contact-us-enquiries" }]}
@@ -26,7 +28,8 @@ export default function ServicesPage() {
         title="Choose your therapy"
         intro="Nine ways to work with us, from naturopathic consultations to corporate wellness programs."
         cols={3}
-        aspect="aspect-[16/11]"
+        layout="stacked"
+        tone="mist"
         cards={services.map((s) => ({
           title: s.title,
           text: s.summary,

@@ -47,12 +47,10 @@ export default function PartnersPage() {
   return (
     <>
       <PageHero
-        size="short"
-        image="/images/2016/02/Bali-fasting-day-2.jpg"
-        position="center 40%"
+        variant="plain"
+        eyebrow={{ label: "Resources", href: "/resources" }}
         title="Partners & projects"
         text="Social entrepreneurs, industry leaders and projects that carry our big stamp of approval."
-        ctas={[{ label: "All resources", href: "/resources" }]}
       />
 
       <section className="bg-paper section">
@@ -88,7 +86,6 @@ export default function PartnersPage() {
       </section>
 
       <CTABand
-        image="/images/2013/12/retreat-3-web.jpg"
         title="Explore more resources"
         text="Online courses, podcasts, books and more to support your health."
         cta={{ label: "Resources", href: "/resources" }}

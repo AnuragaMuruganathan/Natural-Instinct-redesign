@@ -17,6 +17,8 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
+        eyebrow="Online learning, retreats & courses"
         image="/images/2020/03/sage-friedman-HS5CLnQbCOc-unsplash.jpg"
         position="center 60%"
         title="Sustainable wellness"
@@ -28,6 +30,7 @@ export default function ResourcesPage() {
       />
 
       <Statement
+        tone="mist"
         text="Not all of you can reach us, so we’re bringing the retreats you love, and the community who support you, into your home."
         cta={{ label: "Virtual retreat details", href: site.external.virtual }}
       />
@@ -36,8 +39,7 @@ export default function ResourcesPage() {
         title="Online learning, retreats & courses"
         intro="Live and on-demand programs, free calls and podcasts to keep you supported between retreats."
         cols={4}
-        tone="mist"
-        aspect="aspect-[4/5]"
+        layout="stacked"
         cards={[
           { title: "Live virtual retreats", meta: "7 days · live & on demand", text: "Retreat with support from us in your home.", image: "/images/2021/05/Virtual-Detox-Retreat-small.jpg", href: site.external.virtual },
           { title: "The Health & Healing Hub", meta: "Membership", text: "Our v2.0 all-access membership health portal.", image: "/images/2020/03/Hub-image.jpg", href: `${KAJABI}/TheHub` },
@@ -53,6 +55,7 @@ export default function ResourcesPage() {
       <CardGrid
         title="Recommended resources"
         cols={4}
+        tone="mist"
         aspect="aspect-[4/3]"
         cards={[
           { title: "Articles", text: "Articles written by our experts.", image: "/images/2013/07/resources-5-web.jpg", href: "/blog" },

@@ -15,7 +15,8 @@ export default function NourishPage() {
   return (
     <>
       <PageHero
-        size="short"
+        variant="editorial"
+        eyebrow="15 minute session · 10 meditations"
         image="/images/2016/02/Bali-fasting-day-2.jpg"
         title="Nourish & support"
         text="Your Nourish & Support session, plus the Nourish & Support Bundle with 10 meditations between now and your call."
@@ -25,7 +26,7 @@ export default function NourishPage() {
       <FeatureGrid
         title="What if…"
         cols={3}
-        tone="paper"
+        tone="mist"
         items={[
           { title: "Be seen & heard", text: "What if you could experience a new level of connection and understanding?" },
           { title: "Feel understood", text: "What if someone witnessed you in a way you’ve never witnessed yourself?" },
@@ -42,7 +43,6 @@ export default function NourishPage() {
       />
 
       <CTABand
-        image="/images/2016/02/Bali-fasting-day-6.jpg"
         title="Be nourished & supported"
         text="Book your session and receive 10 meditations to enjoy before your call."
         cta={{ label: "Please nourish & support me", href: BOOK }}

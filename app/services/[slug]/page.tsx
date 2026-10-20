@@ -34,9 +34,11 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <PageHero
-        size="short"
+        variant="split"
         image={s.hero ?? s.image}
         position={s.position}
+        imageAlt={s.title}
+        eyebrow={{ label: "Services", href: "/services" }}
         title={s.heroTitle}
         text={s.lede}
         ctas={[
@@ -45,22 +47,21 @@ export default async function ServicePage({ params }: Props) {
         ]}
       />
 
-      <ServiceIntro title={s.whatTitle} text={s.what} howTitle={s.howTitle} how={s.how} availability={s.availability} />
+      <ServiceIntro title={s.whatTitle} text={s.what} howTitle={s.howTitle} how={s.how} availability={s.availability} tone="mist" />
 
-      <BenefitList title="Benefits" items={s.benefits} tone="mist" />
+      <BenefitList title="Benefits" items={s.benefits} tone="sand" />
 
       {s.testimonials && <Testimonials items={s.testimonials} tone="paper" />}
 
       <CardGrid
         title="More therapies"
         cols={3}
-        aspect="aspect-[16/11]"
-        tone={s.testimonials ? "mist" : "paper"}
+        layout="stacked"
+        tone="mist"
         cards={others.map((o) => ({ title: o.title, text: o.summary, image: o.image, href: `/services/${o.slug}` }))}
       />
 
       <CTABand
-        image="/images/2013/12/retreat-1-web.jpg"
         title="Book a consult"
         text="Reach out and we’ll find a time that suits you."
         cta={{ label: "Contact us", href: "/contact-us-enquiries" }}

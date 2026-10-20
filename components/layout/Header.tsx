@@ -115,7 +115,9 @@ export default function Header() {
   }, [open]);
 
   const solid = (scrolled || open !== null) && !mobile;
-  const tone = solid ? "text-earth" : "text-white";
+  // Over a photo hero the transparent header is white; over a light hero (data-hero="light") it is dark.
+  const overLight = !solid && !mobile;
+  const tone = solid ? "text-earth" : overLight ? "text-white light-hero:text-earth" : "text-white";
 
   const enter = (label: string) => {
     clearTimeout(closeTimer.current);
@@ -204,14 +206,23 @@ export default function Header() {
     >
       <div className="container-x relative z-10 flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <Link href="/" aria-label="Natural Instinct Healing — home" className="relative flex shrink-0 items-center gap-3">
-          <Image
-            src={solid ? "/images/brand/mark.png" : "/images/brand/mark-white.png"}
-            alt=""
-            width={125}
-            height={120}
-            className="h-9 w-auto md:h-10"
-            priority
-          />
+          {solid ? (
+            <Image src="/images/brand/mark.png" alt="" width={125} height={120} className="h-9 w-auto md:h-10" priority />
+          ) : (
+            <>
+              <Image
+                src="/images/brand/mark-white.png"
+                alt=""
+                width={125}
+                height={120}
+                className={`h-9 w-auto md:h-10 ${overLight ? "light-hero:hidden" : ""}`}
+                priority
+              />
+              {overLight && (
+                <Image src="/images/brand/mark.png" alt="" width={125} height={120} className="hidden h-9 w-auto light-hero:block md:h-10" />
+              )}
+            </>
+          )}
           <span className="text-[1.05rem] leading-none tracking-[0.02em] md:text-[1.2rem]">Natural Instinct Healing</span>
         </Link>
 
@@ -253,7 +264,9 @@ export default function Header() {
             href="/bookings"
             onMouseEnter={leave}
             className={`ml-4 inline-flex h-12 items-center rounded-full px-7 text-[0.9rem] uppercase tracking-[0.16em] xl:text-[0.95rem] transition-colors duration-300 ${
-              solid ? "bg-leaf text-earth hover:bg-earth hover:text-white" : "bg-white text-earth hover:bg-leaf hover:text-earth"
+              solid
+                ? "bg-leaf text-earth hover:bg-earth hover:text-white"
+                : "bg-white text-earth hover:bg-leaf hover:text-earth light-hero:bg-leaf light-hero:hover:bg-earth light-hero:hover:text-white"
             }`}
           >
             Book now

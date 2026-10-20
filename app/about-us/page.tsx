@@ -24,7 +24,10 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        variant="editorial"
         image="/images/2013/07/Natural-Instinct-Healing-about.jpg"
+        imageAlt="A Balinese blessing ceremony in the garden of the retreat centre"
+        eyebrow="About us"
         title="Our story"
         text="Our mission is to make the world a better place — one person at a time."
         ctas={[
@@ -33,8 +36,6 @@ export default function AboutPage() {
         ]}
         position="center 60%"
       />
-
-      <Statement text="One person at a time we set out to empower, educate, inspire and support the individual — so that they can do the same for others." />
 
       <FeatureGrid
         title="Why we do this"
@@ -99,6 +100,8 @@ export default function AboutPage() {
         ]}
       />
 
+      <Statement text="One person at a time we set out to empower, educate, inspire and support the individual — so that they can do the same for others." />
+
       <OurImpact />
 
       <LogoMarquee logos={awards} title="Award-winning retreats" />
@@ -107,7 +110,7 @@ export default function AboutPage() {
         title="Get to know us"
         tone="mist"
         cols={4}
-        aspect="aspect-[4/5]"
+        layout="stacked"
         cards={[
           { title: "Testimonials", text: "Real stories from our guests.", image: "/images/2016/02/Bali-fasting-day-11.jpg", href: "/testimonials" },
           { title: "Press & awards", text: "As seen in BBC Travel, WellBeing and more.", image: "/images/2013/12/retreat-5-web.jpg", href: "/press" },

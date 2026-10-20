@@ -44,8 +44,10 @@ export default async function LeanInPage() {
   return (
     <>
       <PageHero
+        variant="split"
         image="/images/2020/05/shutterstock_311457725-scaled.jpg"
         position="center 40%"
+        eyebrow="Podcast · Lean In & Your Space"
         title="Lean In podcast"
         text="Ordinary people’s extraordinary lives: honest stories of change and growth with Kate, Pat and guests."
       />

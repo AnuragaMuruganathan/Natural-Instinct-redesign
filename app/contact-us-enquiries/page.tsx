@@ -24,8 +24,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        size="short"
-        image="/images/2013/12/retreat-1-web.jpg"
+        variant="plain"
+        eyebrow="Contact"
         title="Reach out"
         text="We are here for you, and because of you. Ask us anything about retreats, programs or consultations."
       />
@@ -107,7 +107,6 @@ export default function ContactPage() {
       />
 
       <CTABand
-        image="/images/2020/03/support.jpg"
         title="Free health accelerator call"
         text="A 30 minute call to learn about you, your health and your aspirations."
         cta={{ label: "Book your call", href: "/contact-us-enquiries/health-accelerator-call" }}

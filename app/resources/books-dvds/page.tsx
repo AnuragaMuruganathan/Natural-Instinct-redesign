@@ -28,11 +28,10 @@ export default function BooksPage() {
   return (
     <>
       <PageHero
-        size="short"
-        image="/images/2013/07/resources-3-web.jpg"
+        variant="plain"
+        eyebrow={{ label: "Resources", href: "/resources" }}
         title="Books & DVDs"
         text="Educational, inspiring and empowering reads to expand your knowledge and inspire a healthy lifestyle."
-        ctas={[{ label: "All resources", href: "/resources" }]}
       />
       <BookGrid
         title="Our reading list"

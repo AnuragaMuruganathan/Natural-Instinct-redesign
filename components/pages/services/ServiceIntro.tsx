@@ -7,15 +7,17 @@ export default function ServiceIntro({
   howTitle,
   how,
   availability,
+  tone = "paper",
 }: {
   title: string;
   text: string;
   howTitle?: string;
   how?: string[];
   availability: string;
+  tone?: "paper" | "mist";
 }) {
   return (
-    <section className="bg-paper section">
+    <section className={`${tone === "mist" ? "bg-mist" : "bg-paper"} section`}>
       <div className="container-x grid gap-10 md:grid-cols-12 md:gap-12">
         <Reveal className="md:col-span-6 lg:col-span-6">
           <h2 className="h-xl uppercase">{title}</h2>

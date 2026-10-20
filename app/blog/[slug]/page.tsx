@@ -77,7 +77,6 @@ export default async function PostPage({ params }: Props) {
       {more.length > 0 && <PostGrid title="Keep reading" posts={more} tone="mist" />}
 
       <CTABand
-        image="/images/2013/12/retreat-15-web.jpg"
         title="Come back home to yourself"
         text="Join us on retreat in Bali, Australia or Spain."
         cta={{ label: "Explore retreats", href: "/retreats" }}

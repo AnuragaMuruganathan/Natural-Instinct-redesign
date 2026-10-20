@@ -22,19 +22,19 @@ export default function Bookings() {
   return (
     <>
       <PageHero
-        size="short"
-        image="/images/2013/12/retreat-1-web.jpg"
+        variant="plain"
+        eyebrow="Dates & booking"
         title="Bookings"
         text="Retreat dates for Bali, Australia and Spain. Spaces are limited and retreats often sell out well in advance — waitlist members hear about new dates first."
         ctas={[
           bali?.book
             ? { label: `Book Bali ${bali.short}`, href: bali.book }
             : { label: "Join the Bali waitlist", href: links.baliWaitlistKajabi },
-          { label: "See all retreats", href: "#dates" },
+          { label: "All dates", href: "#dates" },
         ]}
       />
 
-      <div id="dates">
+      <div id="dates" className="scroll-mt-20">
         <DatesBoard
           title="Retreat dates"
           intro="Bookings are made through our secure online portal. Waitlist members get first preference on new dates."
@@ -89,7 +89,7 @@ export default function Bookings() {
 
       <FeatureGrid
         title="Good to know"
-        tone="sand"
+        tone="mist"
         cols={3}
         items={[
           { title: "Secure your place", text: "A 25% non-refundable deposit; balance due no later than 30 days before arrival." },
@@ -110,7 +110,7 @@ export default function Bookings() {
       />
 
       <CTABand
-        image="/images/2013/12/retreat-15-web.jpg"
+        tone="sand"
         title="Questions before you book?"
         text={
           <>

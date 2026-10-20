@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
-import StatsBand from "@/components/sections/StatsBand";
-import SplitFeature from "@/components/sections/SplitFeature";
+import PageNav from "@/components/sections/PageNav";
+import RetreatSummary from "@/components/sections/RetreatSummary";
+import TwoLists from "@/components/sections/TwoLists";
+import Timeline, { type Step } from "@/components/sections/Timeline";
 import VideoBlock from "@/components/sections/VideoBlock";
 import Testimonials from "@/components/sections/Testimonials";
 import CTABand from "@/components/sections/CTABand";
 import InclusionList from "@/components/pages/retreats/InclusionList";
-import DaySchedule, { type Day } from "@/components/pages/retreats/DaySchedule";
-import FactList from "@/components/pages/retreats/FactList";
 import { links, benefits, complaints, nextDate } from "@/content/retreats";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ const inclusions = [
   "Guided meditations",
 ];
 
-const days: Day[] = [
+const days: Step[] = [
   { day: "Day 1", title: "Arrive & settle", text: "Gentle yoga, a digestive-system workshop, massage or spa, guided meditation and an evening documentary." },
   { day: "Day 2", title: "Slow down", text: "Slowing the body down and getting familiar with the daily detox process." },
   { day: "Day 3", title: "Working with the organs", text: "A light mat class, private sessions, massages and spa, then a documentary on the big screen." },
@@ -52,69 +52,69 @@ export default function AustraliaRetreat() {
   const book = next?.book
     ? { label: `Book ${next.short} retreat`, href: next.book }
     : { label: "Join the waitlist", href: links.ausWaitlist };
+  const secondary = next?.book ? { label: "Join the waitlist", href: links.ausWaitlist } : { label: "All bookings", href: "/bookings" };
   return (
     <>
       <PageHero
         size="tall"
         image="/images/2019/01/123_0850_Gymea_Retreat_Magnesium_Pool.jpg"
+        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Australia Fasting Detox Retreat"
         text="Seven nights at Gymea Eco Retreat, at the base of majestic Mt Warning in Northern NSW. Unwind, reset your nervous system and get your mojo back."
-        ctas={next?.book ? [book, { label: "Join the waitlist", href: links.ausWaitlist }] : [book, { label: "All bookings", href: "/bookings" }]}
-      />
-
-      <StatsBand
-        stats={[
-          { value: "7", label: "Nights" },
-          { value: "AU$4685", label: "Twin share" },
-          { value: "AU$5245", label: "Single occupancy" },
-          { value: "NSW", label: "Northern Rivers" },
+        facts={[
+          { label: "Next retreat", value: next ? next.label : "Dates coming soon" },
+          { label: "Program", value: "7 nights" },
+          { label: "Where", value: "Northern NSW" },
         ]}
+        ctas={[book, secondary]}
       />
 
-      <SplitFeature
-        image="/images/2016/02/australia-detox-retreat-home-3-web.jpg"
-        imageAlt="Gymea Eco Retreat pool and rainforest"
+      <PageNav
+        label="Retreat sections"
+        items={[
+          { id: "overview", label: "Overview" },
+          { id: "included", label: "Included" },
+          { id: "for-you", label: "Is it for you?" },
+          { id: "program", label: "Program" },
+          { id: "stories", label: "Stories" },
+        ]}
+        cta={book}
+      />
+
+      <RetreatSummary
         title="Our Aussie retreat home"
         text="Gymea Eco Retreat & Day Spa is a sustainable sanctuary devoted to rejuvenation and healing. Same program and life force as our Bali retreats — with our own Aussie stamp of eccentricity."
-        cta={next?.book ? { label: "Book now", href: next.book } : { label: "Join waitlist", href: links.ausWaitlist }}
-        secondary={next?.book ? { label: "Join waitlist", href: links.ausWaitlist } : { label: "All bookings", href: "/bookings" }}
-        tone="paper"
-      >
-        <FactList
-          rows={[
-            { label: "Dates", value: next ? next.label : "New dates coming soon — join the waitlist" },
-            { label: "Single occupancy", value: "AU$5245" },
-            { label: "Twin share", value: "AU$4685" },
-            { label: "Venue", value: "Gymea Eco Retreat, Mt Warning" },
-          ]}
+        facts={[
+          { label: "Venue", value: "Gymea Eco Retreat, Mt Warning" },
+          { label: "Dates", value: next ? next.label : "Coming soon" },
+          { label: "Program", value: "7 nights" },
+          { label: "Twin share", value: "AU$4685" },
+          { label: "Single occupancy", value: "AU$5245" },
+          { label: "Region", value: "Northern Rivers, NSW" },
+        ]}
+        cta={book}
+        secondary={secondary}
+        note={
+          next
+            ? "Australian retreats often sell out well in advance — join the waitlist to be first to know."
+            : "New dates coming soon — join the waitlist to be first to know."
+        }
+      />
+
+      <div id="included" className="scroll-mt-32">
+        <InclusionList
+          title="What's included"
+          text="Herbs and supplements pull toxins out via the body's elimination pathways, with 4–5 detox shakes daily."
+          items={inclusions}
+          tone="sand"
         />
-      </SplitFeature>
+      </div>
 
-      <InclusionList
-        title="What's included"
-        text="Herbs and supplements pull toxins out via the body's elimination pathways, with 4–5 detox shakes daily."
-        items={inclusions}
-        tone="sand"
-        cta={next?.book ? { label: "Book now", href: next.book } : { label: "Join waitlist", href: links.ausWaitlist }}
-        secondary={{ label: "All bookings", href: "/bookings" }}
-      />
-
-      <SplitFeature
-        image="/images/2016/02/Bali-fasting-day-7.jpg"
-        imageAlt="Hands in clear water"
-        title="The health benefits"
-        text="Common benefits from the program include:"
-        bullets={benefits}
-        tone="earth"
-        reverse
-      />
-      <SplitFeature
-        image="/images/2020/03/support.jpg"
-        imageAlt="Hands holding a cup of herbal tea"
-        title="Who is it for?"
-        text="Common pre-fast health complaints include:"
-        bullets={complaints}
-        tone="mist"
+      <TwoLists
+        id="for-you"
+        title="Is it for you?"
+        left={{ title: "Who is it for?", text: "Common pre-fast health complaints include:", items: complaints }}
+        right={{ title: "The health benefits", text: "Common benefits from the program include:", items: benefits }}
       />
 
       <VideoBlock
@@ -125,40 +125,41 @@ export default function AustraliaRetreat() {
         tone="mist"
       />
 
-      <DaySchedule title="Your 7‑night program" days={days} cols={4} tone="paper" />
+      <Timeline id="program" title="Your 7‑night program" steps={days} tone="paper" />
 
-      <Testimonials
-        tone="earth"
-        items={[
-          {
-            quote:
-              "The detox fasting retreat was well beyond anything I expected… Kate and Clare are wonderful at holding space for people and creating an environment of deep care, respect, safety and love.",
-            name: "Retreat guest",
-            meta: "February 2025 · Australian Fasting Detox Retreat",
-          },
-          {
-            quote:
-              "I have shifted health issues and, unexpectedly, emotional blocks… The process is gentle and nurturing and I feel the best I have felt since I was a kid.",
-            name: "Retreat guest",
-            meta: "May 2021 · Fasting Detox Retreat",
-          },
-          {
-            quote:
-              "The results were amazing, weight loss 4.7kg, glowing skin, no fluid retention or bloating… The tools and information will give me a long healthy life. I will return!",
-            name: "Leisha Somers",
-            meta: "Finance/Administration, Australia",
-          },
-          {
-            quote:
-              "The one week I invested with NIH will give me a lifelong change to my attitude towards my health and wellbeing.",
-            name: "Brook Valentine",
-            meta: "Teacher Assistant, Australia",
-          },
-        ]}
-      />
+      <div id="stories" className="scroll-mt-32">
+        <Testimonials
+          tone="earth"
+          items={[
+            {
+              quote:
+                "The detox fasting retreat was well beyond anything I expected… Kate and Clare are wonderful at holding space for people and creating an environment of deep care, respect, safety and love.",
+              name: "Retreat guest",
+              meta: "February 2025 · Australian Fasting Detox Retreat",
+            },
+            {
+              quote:
+                "I have shifted health issues and, unexpectedly, emotional blocks… The process is gentle and nurturing and I feel the best I have felt since I was a kid.",
+              name: "Retreat guest",
+              meta: "May 2021 · Fasting Detox Retreat",
+            },
+            {
+              quote:
+                "The results were amazing, weight loss 4.7kg, glowing skin, no fluid retention or bloating… The tools and information will give me a long healthy life. I will return!",
+              name: "Leisha Somers",
+              meta: "Finance/Administration, Australia",
+            },
+            {
+              quote:
+                "The one week I invested with NIH will give me a lifelong change to my attitude towards my health and wellbeing.",
+              name: "Brook Valentine",
+              meta: "Teacher Assistant, Australia",
+            },
+          ]}
+        />
+      </div>
 
       <CTABand
-        image="/images/2019/01/123_0850_Gymea_Retreat_Magnesium_Pool.jpg"
         title="Can't make the dates?"
         text="Join the waitlist to be first to know — Australian retreats often sell out well in advance."
         cta={{ label: "Join waitlist", href: links.ausWaitlist }}

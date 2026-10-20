@@ -14,8 +14,8 @@ export default function InformationVideoPage() {
   return (
     <>
       <PageHero
-        size="short"
-        image="/images/2013/12/retreat-17-web.jpg"
+        variant="plain"
+        eyebrow={{ label: "About us", href: "/about-us" }}
         title="Retreat information video"
         text="Filmed at our private retreat centre in Ubud, Bali — our vision for a healthy lifestyle movement."
       />

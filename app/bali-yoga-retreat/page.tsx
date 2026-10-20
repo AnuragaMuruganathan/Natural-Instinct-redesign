@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
-import SplitFeature from "@/components/sections/SplitFeature";
+import RetreatSummary from "@/components/sections/RetreatSummary";
 import FeatureGrid from "@/components/sections/FeatureGrid";
 import Testimonials from "@/components/sections/Testimonials";
 import CTABand from "@/components/sections/CTABand";
@@ -12,24 +12,35 @@ export const metadata: Metadata = {
 };
 
 export default function BaliYogaRetreat() {
+  const enquire = { label: "Enquire now", href: "/contact-us-enquiries" };
   return (
     <>
       <PageHero
-        size="short"
+        variant="split"
         image="/images/2016/02/Bali-fasting-day-4.jpg"
+        imageAlt="Guests holding a yoga pose with arms outstretched"
+        position="30% center"
+        eyebrow={{ label: "Retreats", href: "/retreats" }}
         title="Bali Yoga Retreat"
         text="Tailored group yoga retreats in Bali — a holistic approach to mind, body, heart and soul."
-        ctas={[{ label: "Enquire now", href: "/contact-us-enquiries" }]}
+        facts={[
+          { label: "Where", value: "Bali" },
+          { label: "For", value: "Your group" },
+        ]}
+        ctas={[enquire]}
       />
 
-      <SplitFeature
-        image="/images/2019/05/yoga.jpg"
-        imageAlt="Group yoga class stretching on mats"
+      <RetreatSummary
+        tone="mist"
         title="A retreat for your group"
         text="Have a group of friends looking for a unique yoga retreat? We draw on local and global networks to tailor everything — and if we can't offer exactly what you need, we'll point you to local providers who can."
+        facts={[
+          { label: "Where", value: "Bali" },
+          { label: "For", value: "Groups of friends" },
+          { label: "Alongside", value: "Our health & detox retreats" },
+        ]}
         cta={{ label: "Contact us", href: "/contact-us-enquiries" }}
         secondary={{ label: "All programs", href: "/retreats" }}
-        tone="paper"
       />
 
       <FeatureGrid
@@ -45,7 +56,7 @@ export default function BaliYogaRetreat() {
       />
 
       <Testimonials
-        tone="earth"
+        tone="mist"
         items={[
           {
             quote: "A truly mind, body and soul experience like I never expected. I’m eternally grateful to Kate & the whole team at Natural Instinct Healing.",
@@ -64,7 +75,7 @@ export default function BaliYogaRetreat() {
         image="/images/2013/12/retreat-15-web.jpg"
         title="Plan your yoga retreat"
         text="Tell us about your group and we'll shape the experience."
-        cta={{ label: "Enquire now", href: "/contact-us-enquiries" }}
+        cta={enquire}
         secondary={{ label: "Bali detox retreat", href: "/bali-detox-retreat" }}
       />
     </>

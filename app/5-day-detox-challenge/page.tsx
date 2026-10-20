@@ -20,23 +20,35 @@ export default function DetoxChallengePage() {
   return (
     <>
       <PageHero
-        size="tall"
+        variant="split"
         image="/images/2016/02/Bali-fasting-day-7.jpg"
-        position="75% center"
+        imageAlt="Cupped hands catching falling water"
+        position="70% center"
+        eyebrow="Free video series"
         title="5 day detox challenge"
         text="Challenge yourself to reach your full health potential, with our free detox video series."
-        ctas={[{ label: "Take the challenge", href: signup }]}
+        facts={[
+          { label: "Length", value: "5 days of videos" },
+          { label: "Designed by", value: "Detox specialists" },
+          { label: "Cost", value: "Free, from home" },
+        ]}
+        ctas={[
+          { label: "Take the challenge", href: signup },
+          { label: "What's in the series", href: "#series" },
+        ]}
       />
 
-      <SplitFeature
-        image="/images/2016/02/Bali-fasting-day-4.jpg"
-        imageAlt="Morning yoga class at the Bali retreat"
-        title="Free detox video series"
-        text="Ignite your mind, body and spirit and take your health from surviving to thriving. Five days of videos, designed by detox specialists to get your body back into balance."
-        bullets={["5 day video series", "Designed by detox specialists", "Free, from home"]}
-        cta={{ label: "Take the challenge now", href: signup }}
-        tone="mist"
-      />
+      <div id="series" className="scroll-mt-32">
+        <SplitFeature
+          image="/images/2016/02/Bali-fasting-day-4.jpg"
+          imageAlt="Morning yoga class at the Bali retreat"
+          title="Free detox video series"
+          text="Ignite your mind, body and spirit and take your health from surviving to thriving. Five days of videos, designed by detox specialists to get your body back into balance."
+          bullets={["5 day video series", "Designed by detox specialists", "Free, from home"]}
+          cta={{ label: "Take the challenge now", href: signup }}
+          tone="mist"
+        />
+      </div>
 
       <CardGrid
         title="Ready to go deeper?"
