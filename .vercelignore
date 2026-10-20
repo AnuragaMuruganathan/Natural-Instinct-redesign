@@ -1,5 +1,2 @@
-# Not needed to build or run the site
-audit/
-scripts/
-README.md
-*.tsbuildinfo
+# Design-audit screenshots are reference material, not part of the site.
+audit
