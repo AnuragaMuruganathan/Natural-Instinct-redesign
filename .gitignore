@@ -43,3 +43,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Full-resolution image backups: source for scripts/build-image-variants.mjs, never deployed.
+/natural-instinct-image-originals/
