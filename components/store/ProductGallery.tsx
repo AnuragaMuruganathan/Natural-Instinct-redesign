@@ -4,17 +4,17 @@ import { useState } from "react";
 import ProductPhoto from "./ProductPhoto";
 import type { ProductImage } from "@/content/products";
 
-/** Main image with a thumbnail strip. */
+/** Main image with a thumbnail strip. On desktop the pair is sized to the screen height. */
 export default function ProductGallery({ images, name }: { images: ProductImage[]; name: string }) {
   const [i, setI] = useState(0);
   const current = images[i] ?? images[0];
   return (
     <div>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+      <div className="relative h-[46svh] min-h-[260px] overflow-hidden rounded-sm bg-sand md:h-[calc(100svh-84px-5rem-4.75rem)] md:min-h-[320px]">
         <ProductPhoto image={current} sizes="(min-width:1024px) 45vw, (min-width:768px) 50vw, 100vw" priority />
       </div>
       {images.length > 1 && (
-        <ul className="mt-3 grid grid-cols-5 gap-2" aria-label={`${name} photos`}>
+        <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,4rem))] gap-2" aria-label={`${name} photos`}>
           {images.map((im, k) => (
             <li key={im.src}>
               <button

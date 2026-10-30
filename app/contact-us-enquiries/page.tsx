@@ -24,7 +24,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2023/11/Tjumpuan-ridge-Ubud.jpg"
+        imageAlt="Tjampuhan ridge walk above Ubud"
         title="Reach out"
         text="We are here for you, and because of you. Ask us anything about retreats, programs or consultations."
       />

@@ -1,23 +1,18 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Button from "@/components/ui/Button";
 
 /** One word whose opacity follows its slice of the paragraph's scroll progress. */
-function Word({
-  word,
-  progress,
-  range,
-  still,
-}: {
-  word: string;
-  progress: MotionValue<number>;
-  range: [number, number];
-  still: boolean;
-}) {
+function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.4, 1]);
-  return <motion.span style={{ opacity: still ? 1 : opacity }}>{word} </motion.span>;
+  // Same markup on server and client; reduced motion shows every word at full strength via CSS.
+  return (
+    <motion.span style={{ opacity }} className="motion-reduce:!opacity-100">
+      {word}{" "}
+    </motion.span>
+  );
 }
 
 /** Large brand statement whose words brighten as you scroll through it. Fully legible under reduced motion. */
@@ -31,7 +26,6 @@ export default function Statement({
   tone?: "paper" | "mist" | "earth";
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "center 60%"] });
   const words = text.split(" ");
   const n = words.length;
@@ -43,7 +37,7 @@ export default function Statement({
           {words.map((w, i) => {
             // Each word brightens over a short window; windows overlap so the sweep reads smoothly.
             const start = (i / n) * 0.85;
-            return <Word key={i} word={w} progress={scrollYProgress} range={[start, start + 0.15]} still={!!reduce} />;
+            return <Word key={i} word={w} progress={scrollYProgress} range={[start, start + 0.15]} />;
           })}
         </p>
         {cta && (

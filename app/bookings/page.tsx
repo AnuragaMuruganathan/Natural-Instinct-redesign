@@ -22,7 +22,9 @@ export default function Bookings() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/12/retreat-1-web.jpg"
+        imageAlt="Pool garden at the Ubud retreat centre"
         title="Bookings"
         text="Retreat dates for Bali, Australia and Spain. Spaces are limited and retreats often sell out well in advance — waitlist members hear about new dates first."
         ctas={[

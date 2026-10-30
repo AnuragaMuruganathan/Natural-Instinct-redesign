@@ -38,7 +38,7 @@ export default async function SuccessPage({ searchParams }: Props) {
   const hasPhysical = order?.items.some((i) => i.kind === "physical");
 
   return (
-    <section data-hero="light" className="min-h-[70svh] bg-paper pb-16 pt-28 text-earth md:pb-24 md:pt-36">
+    <section data-hero="light" className="min-h-[100svh] bg-paper pb-16 pt-28 text-earth md:pb-24 md:pt-36">
       <div className="container-x max-w-3xl">
         {order ? (
           <>

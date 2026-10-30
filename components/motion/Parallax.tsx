@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 /**
  * Wraps an absolutely-filled image layer and drifts it gently on scroll.
@@ -17,7 +17,6 @@ export default function Parallax({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   // scale 1.04 leaves ~2% spare on each edge; cap the drift below that so edges never show.
   const drift = Math.min(amount, 14) / 8;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -25,7 +24,8 @@ export default function Parallax({
 
   return (
     <div ref={ref} className={`absolute inset-0 ${className}`}>
-      <motion.div style={reduce ? { y: 0, scale: 1 } : { y, scale: 1.04 }} className={`absolute inset-0 ${reduce ? "" : "will-change-transform"}`}>
+      {/* Same markup on server and client (no hydration mismatch); reduced motion cancels the transform in CSS. */}
+      <motion.div style={{ y, scale: 1.04 }} className="absolute inset-0 will-change-transform motion-reduce:!transform-none motion-reduce:will-change-auto">
         {children}
       </motion.div>
     </div>

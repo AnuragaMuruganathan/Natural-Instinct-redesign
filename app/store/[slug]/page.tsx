@@ -27,20 +27,20 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <section data-hero="light" className="bg-paper pb-14 pt-28 text-earth md:pb-20 md:pt-36">
-        <div className="container-x grid gap-10 md:grid-cols-12 md:gap-12">
+      <section data-hero="light" className="flex min-h-[100svh] items-center bg-paper pb-12 pt-[calc(72px+1rem)] text-earth md:pb-10 md:pt-[calc(84px+2.5rem)] [@media(max-height:760px)]:md:pb-5 [@media(max-height:760px)]:md:pt-[calc(84px+1rem)]">
+        <div className="container-x grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
           <div className="md:col-span-6 lg:col-span-6">
             <ProductGallery images={p.images} name={p.name} />
           </div>
           <div className="md:col-span-6 lg:col-span-5 lg:col-start-8">
-            <div className="md:sticky md:top-28">
+            <div>
               <h1 className="h-xl uppercase">{p.name}</h1>
               <p className="mt-2 text-earth/70">{p.tagline}</p>
-              <p className="mt-6 text-[1.75rem] tabular-nums">
+              <p className="mt-6 text-[1.75rem] tabular-nums [@media(max-height:760px)]:mt-3">
                 {formatPrice(p.price)} <span className="text-sm text-earth/60">AUD</span>
               </p>
-              <p className="mt-5 text-[1.05rem] leading-relaxed text-earth/80">{p.summary}</p>
-              <div className="mt-8">
+              <p className="mt-5 text-[1.05rem] leading-relaxed text-earth/80 [@media(max-height:760px)]:mt-3 [@media(max-height:760px)]:text-[0.98rem]">{p.summary}</p>
+              <div className="mt-8 [@media(max-height:760px)]:mt-5">
                 <AddToCart slug={p.slug} name={p.name} />
               </div>
               <dl className="mt-4 border-t border-earth/15">

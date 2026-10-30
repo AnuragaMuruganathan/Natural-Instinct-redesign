@@ -28,7 +28,8 @@ export default function BooksPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/07/resources-3-web.jpg"
         title="Books & DVDs"
         text="Educational, inspiring and empowering reads to expand your knowledge and inspire a healthy lifestyle."
       />

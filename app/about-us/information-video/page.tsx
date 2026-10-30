@@ -14,7 +14,9 @@ export default function InformationVideoPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/12/retreat-17-web.jpg"
+        imageAlt="Balinese joglo in the retreat centre garden"
         title="Retreat information video"
         text="Filmed at our private retreat centre in Ubud, Bali — our vision for a healthy lifestyle movement."
       />

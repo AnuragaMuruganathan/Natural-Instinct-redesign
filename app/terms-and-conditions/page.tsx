@@ -34,7 +34,10 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/12/IMG_2728.jpg"
+        position="center 100%"
+        imageAlt="The Ubud retreat centre"
         title="Terms & conditions"
         text="No heavy fine print: our conditions are lighter than most retreat venues, yet industry standard."
       />

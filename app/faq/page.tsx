@@ -18,7 +18,9 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/12/retreat-3-web.jpg"
+        imageAlt="The Ubud retreat centre"
         title="Questions & answers"
         text="Everything guests usually ask before joining us. Can’t find yours? We’ll happily answer."
         ctas={[{ label: "Ask us", href: "/contact-us-enquiries" }]}

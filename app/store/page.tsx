@@ -18,7 +18,9 @@ export default function StorePage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2018/11/Physcial-Detox-Box.jpg"
+        imageAlt="The Detox Box opened, showing supplements, oil and a body brush"
         title="Cleanse at home"
         text="The tools, guides and supplements from our retreats, packed for your own kitchen. Free shipping in Australia."
       />

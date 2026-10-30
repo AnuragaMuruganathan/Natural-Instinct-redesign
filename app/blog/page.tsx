@@ -18,7 +18,9 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2013/12/retreat-5-web.jpg"
+        imageAlt="Day bed looking out to the palms"
         title="Articles & episodes"
         text="Stories, tools and podcast episodes on detox, healing and coming back home to yourself."
         ctas={[{ label: "Lean In podcast", href: "/lean-in" }]}

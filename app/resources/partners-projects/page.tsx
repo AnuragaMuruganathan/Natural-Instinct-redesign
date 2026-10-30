@@ -47,7 +47,9 @@ export default function PartnersPage() {
   return (
     <>
       <PageHero
-        variant="plain"
+        variant="split"
+        image="/images/2016/02/Bali-fasting-day-2.jpg"
+        position="center 40%"
         title="Partners & projects"
         text="Social entrepreneurs, industry leaders and projects that carry our big stamp of approval."
       />
