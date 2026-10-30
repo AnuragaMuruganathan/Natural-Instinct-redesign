@@ -24,7 +24,6 @@ export default function PageHero({
   text,
   facts,
   ctas = [],
-  size = "tall",
   position,
   align = "bottom",
   imageAlt = "",
